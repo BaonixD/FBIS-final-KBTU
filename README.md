@@ -13,9 +13,9 @@ All three demo accounts use the same password.
 
 | Role | Username | Password | Screens |
 |---|---|---|---|
-| 🛍️ Customer | `customer` | `123456` | Web shop, cart, test payment, order tracking |
-| 📦 Staff | `staff` | `123456` | Pack queue, orders, products, suppliers, order import |
-| 📊 Manager | `manager` | `123456` | All screens: dashboard, reorder, AI forecast, AI assistant, CRM |
+| Customer | `customer` | `123456` | Web shop, cart, test payment, order tracking |
+| Staff | `staff` | `123456` | Pack queue, orders, products, suppliers, order import |
+| Manager | `manager` | `123456` | All screens: dashboard, reorder, AI forecast, AI assistant, CRM |
 
 Type the username and the password on the sign-in page.
 
@@ -147,8 +147,8 @@ All 8 parts of the system, the other rules and all deliverables are done.
 
 ### 🎬 Demo story for the defense
 
-1. 📱 The customer signs in on a phone and buys a product with low stock.
-2. 💳 The customer pays in test mode. The order goes to the pack queue.
-3. 📦 The staff member packs and ships the order. The stock goes down.
-4. 🔔 A low-stock alert appears. The reorder page suggests a quantity from the AI forecast.
-5. 📊 The manager sees the new order and revenue on the dashboard. The customer moves to a new group in the CRM.
+1. The customer signs in on a phone and buys a product with low stock.
+2. The customer pays in test mode. The order goes to the pack queue.
+3. The staff member packs and ships the order. The stock goes down.
+4. A low-stock alert appears. The reorder page suggests a quantity from the AI forecast.
+5. The manager sees the new order and revenue on the dashboard. The customer moves to a new group in the CRM.
