@@ -119,11 +119,13 @@ export default function CustomersPage() {
 function PromotionCard({ s, onSaved }: { s: CrmSummary; onSaved: () => void }) {
   const p = s.promotion
   const [segment, setSegment] = useState<Segment>(p.segment)
-  const [discount, setDiscount] = useState(p.discount_pct)
+  const [text, setText] = useState(String(p.discount_pct)) // what is typed; digits only, no leading zero
+  const discount = Number(text)
+  const valid = discount >= 1 && discount <= 50
   const [active, setActive] = useState(p.active)
   useEffect(() => {
     setSegment(p.segment)
-    setDiscount(p.discount_pct)
+    setText(String(p.discount_pct))
     setActive(p.active)
   }, [p.segment, p.discount_pct, p.active])
   const target = s.groups.find((g) => g.segment === segment)
@@ -186,21 +188,44 @@ function PromotionCard({ s, onSaved }: { s: CrmSummary; onSaved: () => void }) {
         </div>
         <label className="text-xs font-medium text-zinc-600">
           Discount, %
-          <input
-            type="number"
-            min={1}
-            max={50}
-            value={discount}
-            onChange={(e) => setDiscount(Number(e.target.value))}
-            className="mt-1.5 h-9 w-full rounded-xl border border-zinc-200 px-3 text-sm tabular-nums outline-none focus:border-zinc-400"
-          />
+          <div className="relative mt-1.5">
+            <input
+              inputMode="numeric"
+              value={text}
+              onChange={(e) => setText(e.target.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 2))}
+              placeholder="10"
+              className={cn(
+                'h-9 w-full rounded-xl border px-3 pr-8 text-sm tabular-nums outline-none',
+                valid || !text ? 'border-zinc-200 focus:border-zinc-400' : 'border-rose-300 focus:border-rose-400',
+              )}
+            />
+            <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-sm text-zinc-400">%</span>
+          </div>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {[5, 10, 15, 20, 30].map((v) => (
+              <button
+                key={v}
+                type="button"
+                onClick={() => setText(String(v))}
+                className={cn(
+                  'rounded-lg border px-2.5 py-1 text-xs font-medium tabular-nums transition',
+                  discount === v ? 'border-zinc-900 bg-zinc-900 text-white' : 'border-zinc-200 text-zinc-600 hover:border-zinc-300',
+                )}
+              >
+                {v}%
+              </button>
+            ))}
+          </div>
+          <div className={cn('mt-1.5 text-[11px] font-normal', valid || !text ? 'text-zinc-500' : 'text-rose-600')}>
+            {text && !valid ? 'The discount can be from 1% to 50%.' : 'From 1% to 50%.'}
+          </div>
         </label>
         <div className="grid grid-cols-3 gap-2 rounded-xl bg-zinc-50 p-3 text-center">
           <Stat label="orders" value={num(p.used.orders)} />
           <Stat label="revenue" value={`${compact(p.used.revenue)} ₸`} />
           <Stat label="discount given" value={`${compact(p.used.discount)} ₸`} />
         </div>
-        <Button variant="primary" className="mt-auto" disabled={!dirty || discount <= 0 || discount > 50} onClick={save}>
+        <Button variant="primary" className="mt-auto" disabled={!dirty || !valid} onClick={save}>
           Save promotion
         </Button>
       </div>
