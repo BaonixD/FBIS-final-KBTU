@@ -1,16 +1,8 @@
 import { motion } from 'motion/react'
-import { KeyRound, PackageCheck, ShoppingBag, UserRound } from 'lucide-react'
+import { KeyRound } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Button } from '../components/ui'
-import { useAuth, type Role } from '../lib/auth'
-import { cn } from '../lib/cn'
-
-// Demo accounts from generate_data.py (auth.DEMO_USERS); synthetic data, not real secrets.
-const DEMO: { role: Role; username: string; password: string; title: string; text: string; icon: typeof UserRound }[] = [
-  { role: 'customer', username: 'customer', password: '123456', title: 'Customer', text: 'Shop and my orders', icon: ShoppingBag },
-  { role: 'staff', username: 'staff', password: '123456', title: 'Staff', text: 'Pack queue, stock, suppliers', icon: PackageCheck },
-  { role: 'manager', username: 'manager', password: '123456', title: 'Manager', text: 'Everything, dashboard, CRM', icon: UserRound },
-]
+import { useAuth } from '../lib/auth'
 
 export default function LoginPage() {
   const { login } = useAuth()
@@ -19,13 +11,13 @@ export default function LoginPage() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
-  const submit = async (e?: FormEvent, u = username, p = password) => {
-    e?.preventDefault()
+  const submit = async (e: FormEvent) => {
+    e.preventDefault()
     setBusy(true)
     setError('')
     try {
       window.location.hash = '#/'
-      await login(u, p)
+      await login(username, password)
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
     } finally {
@@ -76,32 +68,6 @@ export default function LoginPage() {
           </Button>
         </form>
 
-        <div className="mt-6">
-          <div className="mb-2 text-center text-[11px] font-medium tracking-wider text-zinc-400 uppercase">Demo accounts</div>
-          <div className="grid gap-2">
-            {DEMO.map((d) => (
-              <button
-                key={d.role}
-                disabled={busy}
-                onClick={() => {
-                  setUsername(d.username)
-                  setPassword(d.password)
-                  submit(undefined, d.username, d.password)
-                }}
-                className={cn('flex items-center gap-3 rounded-xl border border-zinc-200 bg-white/80 px-3 py-2.5 text-left transition hover:border-zinc-300 hover:bg-white active:scale-[0.99]')}
-              >
-                <span className="grid size-8 place-items-center rounded-lg bg-zinc-100 text-zinc-700">
-                  <d.icon className="size-4" strokeWidth={1.8} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-medium">{d.title}</span>
-                  <span className="block truncate text-[11px] text-zinc-500">{d.text}</span>
-                </span>
-                <span className="font-mono text-[11px] text-zinc-400">{d.username}</span>
-              </button>
-            ))}
-          </div>
-        </div>
       </motion.div>
     </div>
   )

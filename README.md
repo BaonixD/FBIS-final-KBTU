@@ -17,7 +17,7 @@ All three demo accounts use the same password.
 | Staff | `staff` | `123456` | Pack queue, orders, products, suppliers, order import |
 | Manager | `manager` | `123456` | All screens: dashboard, reorder, AI forecast, AI assistant, CRM |
 
-The sign-in page has a button for each account. Click a button to sign in with that account.
+Type the username and the password on the sign-in page.
 
 ## Run on your computer
 
@@ -110,3 +110,43 @@ python -m pytest
 | `schema.sql`, `queries.sql` | Database tables and business questions |
 | `web/` | Web interface (React) |
 | `tests/` | Automatic tests |
+
+## Check against the final requirements
+
+### What the system must do
+
+| Requirement | Where it is in the system | How to see it |
+|---|---|---|
+| **Core data and ERP.** One database with customers, products, suppliers, orders and stock. A new order updates stock and sales totals. | One SQLite file `shop.db` (`schema.sql`). `core.py` changes the stock and writes `stock_movements` for each order. | Manager: **Products** and **Dashboard**. Put an order as the customer. The stock and the "Today" figures change. |
+| **Main business process.** The process runs step by step with a status. | Statuses: new → paid → packing → shipped → delivered. Each change goes into `order_status_history`. | Staff: **Pack queue** and **Orders**. Open an order to see its timeline. |
+| **Supply chain.** Low-stock alert, reorder suggestion, supplier list with delivery times. | `core.py`: alerts and reorder. The reorder quantity uses the AI forecast and the supplier lead time. | The bell shows the alerts. Manager: **Reorder** makes draft purchase orders. **Suppliers** shows the lead times. |
+| **CRM.** Customer groups, order history per customer, automatic promotion for one group. | `crm.py`: groups VIP, Regular, Sleeping, New. The Sleeping group gets −10% automatically. | Manager: **Customers** and the customer card. Customer: the discount is already in the shop prices. |
+| **Customer screens.** Browse, cart, test payment, order tracking. Must work on a phone. | `shop.py` and `web/src/pages/shop/`. The site is also a PWA. | Customer, on a phone: **Shop** → **Cart** → **Pay (test)** → **Orders**. |
+| **Dashboard.** 4 numbers from the system data, and the decision that each number supports. | `core.dashboard`. It has 6 figures. Each figure has a "Supports:" line. | Manager: **Dashboard**. |
+| **AI feature.** One working AI feature. | Demand forecast with gradient boosting (`forecast.py`). Also: "Bought together" recommendations and the AI assistant (Gemini). | Manager: **AI forecast**, **Reorder**, **AI assistant**. Customer: a product page. |
+| **Users and roles.** Sign-in for customer, staff and manager. Each role sees different screens. | `auth.py`: passwords are hashed. The server stops wrong roles with 401 or 403. | Sign in with each account from the table at the top. |
+
+### Other rules
+
+| Requirement | Status |
+|---|---|
+| One system with one shared database | Yes. All parts use `shop.db`. An order from the shop goes to the pack queue, the stock, the alerts, the CRM and the dashboard. |
+| Made-up data, at least 20 records in each main table | The data is made up by `generate_data.py`. Customers: 3,883. Products: 300. Orders: 5,289. Suppliers: 8. |
+| Works on a phone | Yes. All three roles have a phone layout. The site installs as an app. |
+
+### Deliverables
+
+| Deliverable | Where |
+|---|---|
+| The working system | This repository. See "Run on your computer". |
+| A short README: how to open and how to test | This file. |
+| 3 slides: company and problems, competitors, plan | Canva deck, slides 1 to 3. |
+| One page: who did what | Canva deck, slide 4. |
+
+### Demo story for the defense
+
+1. The customer signs in on a phone and buys a product with low stock.
+2. The customer pays in test mode. The order goes to the pack queue.
+3. The staff member packs and ships the order. The stock goes down.
+4. A low-stock alert appears. The reorder page suggests a quantity from the AI forecast.
+5. The manager sees the new order and revenue on the dashboard. The customer moves to a new group in the CRM.
