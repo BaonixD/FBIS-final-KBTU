@@ -1,10 +1,10 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { BrainCircuit, Check, FileText, Sparkles, Truck, X } from 'lucide-react'
+import { BrainCircuit, Check, FileText, Minus, Search, Sparkles, Truck, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { useMeta } from '../components/Layout'
-import { Badge, Button, Card, PageHeader, PageSkeleton } from '../components/ui'
+import { Badge, Button, Card, PageHeader, PageSkeleton, Segmented } from '../components/ui'
 import { money, num, post, useApi, type Result } from '../lib/api'
 import { cn } from '../lib/cn'
 
@@ -12,6 +12,7 @@ type Row = {
   product_id: number
   sku: string
   name: string
+  category: string
   supplier: string
   purchase_cost: number
   per_day: number
@@ -25,6 +26,9 @@ type Row = {
 type DraftItem = { sku: string; name: string; qty: number; unit_cost: number }
 type Draft = { po_id: number; supplier: string; created_at: string; expected_date: string; lines: number; value: number; items: DraftItem[] }
 type R = { rows: Row[]; drafts: Draft[]; has_forecast: boolean }
+type Show = 'all' | 'out' | 'up' | 'picked'
+
+const trendOf = (r: Row) => (r.avg28 ? r.per_day / r.avg28 - 1 : 0)
 
 export default function ReorderPage() {
   const { data, reload } = useApi<R>('/reorder')
@@ -32,13 +36,43 @@ export default function ReorderPage() {
   const focus = useSearchParams()[0].get('sku') // opened from a low-stock alert
   const [qty, setQty] = useState<Record<number, number>>({})
   const [use, setUse] = useState<Record<number, boolean>>({})
+  const [term, setTerm] = useState('')
+  const [show, setShow] = useState<Show>('all')
+  const [supplier, setSupplier] = useState('')
+  const [category, setCategory] = useState('')
   useEffect(() => {
     if (!data) return
     setQty(Object.fromEntries(data.rows.map((r) => [r.product_id, r.suggest])))
-    setUse(Object.fromEntries(data.rows.map((r) => [r.product_id, true])))
-  }, [data])
+    // nothing is selected at the start; a product opened from a low-stock alert is selected for you
+    setUse(Object.fromEntries(data.rows.map((r) => [r.product_id, r.sku === focus])))
+  }, [data, focus])
 
   const picked = useMemo(() => (data?.rows ?? []).filter((r) => use[r.product_id] && (qty[r.product_id] ?? 0) > 0), [data, use, qty])
+  const suppliers = useMemo(() => [...new Set((data?.rows ?? []).map((r) => r.supplier))].sort(), [data])
+  const categories = useMemo(() => [...new Set((data?.rows ?? []).map((r) => r.category))].sort(), [data])
+  const rows = useMemo(() => {
+    const t = term.trim().toLowerCase()
+    return (data?.rows ?? []).filter(
+      (r) =>
+        (!t || `${r.name} ${r.sku} ${r.supplier}`.toLowerCase().includes(t)) &&
+        (!supplier || r.supplier === supplier) &&
+        (!category || r.category === category) &&
+        (show === 'all' ||
+          (show === 'out' && r.available <= 0) ||
+          (show === 'up' && r.source === 'forecast' && trendOf(r) > 0.05) ||
+          (show === 'picked' && use[r.product_id])),
+    )
+  }, [data, term, supplier, category, show, use])
+  const allShown = rows.length > 0 && rows.every((r) => use[r.product_id])
+  const someShown = rows.some((r) => use[r.product_id])
+  const toggleShown = () => setUse((u) => ({ ...u, ...Object.fromEntries(rows.map((r) => [r.product_id, !allShown])) }))
+  const filtered = term || supplier || category || show !== 'all'
+  const clearFilters = () => {
+    setTerm('')
+    setSupplier('')
+    setCategory('')
+    setShow('all')
+  }
   const value = picked.reduce((s, r) => s + r.purchase_cost * (qty[r.product_id] ?? 0), 0)
 
   const draft = async () => {
@@ -172,9 +206,9 @@ export default function ReorderPage() {
       </AnimatePresence>
 
       <Card initial="hidden" animate="show" className="overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4">
           <div className="flex items-center gap-2 text-sm font-medium">
-            Suggested lines <span className="text-zinc-400">· {data.rows.length}</span>
+            Suggested lines <span className="text-zinc-400">· {filtered ? `${rows.length} of ${data.rows.length}` : data.rows.length}</span>
             {data.has_forecast && (
               <Link to="/forecast">
                 <Badge tone="indigo">
@@ -184,10 +218,47 @@ export default function ReorderPage() {
             )}
           </div>
         </div>
+        <div className="flex flex-wrap items-center gap-2 px-5 pt-3 pb-4">
+          <label className="relative w-full sm:w-64">
+            <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-zinc-400" />
+            <input
+              value={term}
+              onChange={(e) => setTerm(e.target.value)}
+              placeholder="Search name, SKU, supplier"
+              className="h-9 w-full rounded-xl border border-zinc-200 bg-white pr-3 pl-9 text-sm outline-none focus:border-zinc-400"
+            />
+          </label>
+          <div className="max-w-full overflow-x-auto">
+            <Segmented<Show>
+              value={show}
+              onChange={setShow}
+              options={[
+                { value: 'all', label: 'All' },
+                { value: 'out', label: 'Out of stock' },
+                { value: 'up', label: 'Demand growing' },
+                { value: 'picked', label: `Selected${picked.length ? ` · ${picked.length}` : ''}` },
+              ]}
+            />
+          </div>
+          <Select value={supplier} onChange={setSupplier} all="All suppliers" options={suppliers} />
+          <Select value={category} onChange={setCategory} all="All categories" options={categories} />
+          {filtered && (
+            <button onClick={clearFilters} className="flex h-9 items-center gap-1 rounded-xl px-2.5 text-xs font-medium text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900">
+              <X className="size-3.5" /> Clear filters
+            </button>
+          )}
+        </div>
         <div className="overflow-x-auto">
-        <div className="min-w-[900px]">
+        <div className="min-w-[1000px]">
         <div className="grid grid-cols-[32px_120px_1fr_110px_130px_80px_80px_70px_110px] gap-3 border-y border-zinc-100 px-5 py-2.5 text-[11px] font-medium tracking-wide text-zinc-500 uppercase">
-          <span />
+          <button
+            onClick={toggleShown}
+            disabled={!rows.length}
+            title={allShown ? 'Unselect the products shown' : 'Select the products shown'}
+            className={cn('grid size-5 place-items-center rounded-md border transition-colors', someShown ? 'border-zinc-900 bg-zinc-900 text-white' : 'border-zinc-300 bg-white')}
+          >
+            {allShown ? <Check className="size-3" strokeWidth={3} /> : someShown ? <Minus className="size-3" strokeWidth={3} /> : null}
+          </button>
           <span>Supplier</span>
           <span>Product</span>
           <span className="text-right" title="Units a day the AI forecast expects">AI sales / day</span>
@@ -198,14 +269,14 @@ export default function ReorderPage() {
           <span className="text-right">Order qty</span>
         </div>
         <div className="max-h-[52vh] divide-y divide-zinc-100 overflow-y-auto">
-          {data.rows.map((r, i) => {
+          {rows.map((r, i) => {
             const on = use[r.product_id]
-            const trend = r.avg28 ? r.per_day / r.avg28 - 1 : 0
+            const trend = trendOf(r)
             return (
               <motion.div
                 key={r.product_id}
                 initial={{ opacity: 0 }}
-                animate={{ opacity: on ? 1 : 0.45 }}
+                animate={{ opacity: on ? 1 : 0.7 }}
                 transition={{ delay: Math.min(i, 20) * 0.025 }}
                 className={cn(
                   'grid grid-cols-[32px_120px_1fr_110px_130px_80px_80px_70px_110px] items-center gap-3 px-5 py-2.5 text-sm',
@@ -251,6 +322,14 @@ export default function ReorderPage() {
               </motion.div>
             )
           })}
+          {data.rows.length > 0 && rows.length === 0 && (
+            <div className="px-5 py-10 text-center">
+              <div className="text-sm font-medium text-zinc-900">No products match the filters</div>
+              <button onClick={clearFilters} className="mt-2 text-xs font-medium text-zinc-700 underline underline-offset-2 hover:text-zinc-950">
+                Clear filters
+              </button>
+            </div>
+          )}
           {data.rows.length === 0 && (
             <div className="px-5 py-10 text-center">
               <div className="text-sm font-medium text-zinc-900">Nothing to order right now</div>
@@ -268,7 +347,9 @@ export default function ReorderPage() {
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 bg-zinc-50/60 px-5 py-4">
           <span className="text-sm text-zinc-600">
-            {picked.length} lines · <span className="font-semibold text-zinc-900 tabular-nums">{money(value)}</span> at purchase cost
+            {picked.length === 0 ? 'Tick the products to order' : <>{picked.length} lines · </>}
+            {picked.length > 0 && <span className="font-semibold text-zinc-900 tabular-nums">{money(value)}</span>}
+            {picked.length > 0 && ' at purchase cost'}
           </span>
           <Button variant="primary" shimmer onClick={draft} disabled={!picked.length}>
             <Truck className="size-4" /> Create draft purchase orders
@@ -299,5 +380,24 @@ function DraftItems({ items }: { items: DraftItem[] }) {
         </button>
       )}
     </div>
+  )
+}
+
+/** A small dropdown filter in the same style as the search field. */
+function Select({ value, onChange, all, options }: { value: string; onChange: (v: string) => void; all: string; options: string[] }) {
+  return (
+    <select
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className={cn(
+        'h-9 max-w-[200px] rounded-xl border bg-white px-3 text-sm outline-none focus:border-zinc-400',
+        value ? 'border-zinc-900 font-medium text-zinc-900' : 'border-zinc-200 text-zinc-600',
+      )}
+    >
+      <option value="">{all}</option>
+      {options.map((o) => (
+        <option key={o} value={o}>{o}</option>
+      ))}
+    </select>
   )
 }

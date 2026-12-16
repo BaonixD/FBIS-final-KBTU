@@ -7,6 +7,7 @@ import { Timeline } from '../../components/shop'
 import { Badge, Button, Skeleton } from '../../components/ui'
 import { money, post, STATUS_TONE, statusLabel, useApi, type Result } from '../../lib/api'
 import { cn } from '../../lib/cn'
+import { tr } from '../../lib/i18n'
 import type { MyOrder } from '../../lib/shop'
 
 const CUSTOMER_STATUS: Record<string, string> = {
@@ -23,7 +24,7 @@ export default function MyOrdersPage() {
   const first = data?.[0]?.order_id
 
   const act = async (oid: number, action: 'pay' | 'cancel') => {
-    if (action === 'cancel' && !confirm(`Cancel order ${oid}?`)) return
+    if (action === 'cancel' && !confirm(tr(`Cancel order ${oid}?`))) return
     const r = await post<Result>(`/shop/orders/${oid}/${action}`).catch((e) => ({ ok: false, message: String(e.message ?? e) }))
     if (r.ok) toast.success(r.message)
     else toast.error(r.message)
@@ -51,7 +52,7 @@ export default function MyOrdersPage() {
                   <div className="text-sm font-semibold whitespace-nowrap">Order {o.order_id}</div>
                   <Badge tone={STATUS_TONE[o.status] ?? 'zinc'} className="mt-1">{CUSTOMER_STATUS[o.status] ?? statusLabel(o.status)}</Badge>
                   <div className="mt-1 truncate text-[11px] text-zinc-500">
-                    {o.ordered_at} · {units} item{units > 1 ? 's' : ''} · {o.channel === 'web' ? 'web shop' : o.channel}
+                    {`${o.ordered_at} · ${units} ${units > 1 ? 'items' : 'item'} · ${o.channel === 'web' ? 'web shop' : o.channel}`}
                   </div>
                 </div>
                 <span className="text-sm font-semibold tabular-nums">{money(o.total_amount)}</span>

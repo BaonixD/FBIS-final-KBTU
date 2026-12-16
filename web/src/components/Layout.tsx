@@ -23,7 +23,9 @@ import { toast } from 'sonner'
 import { api, post, type Meta, type Result } from '../lib/api'
 import { AlertsBell } from './AlertsBell'
 import { InstallApp } from './InstallApp'
+import LangSwitch from './LangSwitch'
 import { canSee, ROLE_LABEL, useAuth, useUser } from '../lib/auth'
+import { tr } from '../lib/i18n'
 import { cn } from '../lib/cn'
 
 const MetaCtx = createContext<{ meta: Meta | null; refresh: () => void }>({ meta: null, refresh: () => {} })
@@ -76,7 +78,7 @@ export function Layout({ children }: { children: ReactNode }) {
   }, [refresh, loc.pathname])
 
   const reset = async () => {
-    if (!confirm('Rebuild the demo database? All changes made in the demo will be lost.')) return
+    if (!confirm(tr('Rebuild the demo database? All changes made in the demo will be lost.'))) return
     const id = toast.loading('Rebuilding demo data…')
     try {
       const r = await post<Result>('/reset')
@@ -151,7 +153,11 @@ export function Layout({ children }: { children: ReactNode }) {
                 <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
               </span>
               <Clock className="size-3.5" />
-              <span className="tabular-nums">{meta?.clock ?? '…'}</span>
+              <span className="tabular-nums whitespace-nowrap">{meta?.clock ?? '…'}</span>
+            </div>
+            <div className="flex items-center justify-between px-3 text-xs text-zinc-500">
+              Language
+              <LangSwitch />
             </div>
             {user.role === 'manager' && (
               <button onClick={reset} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900">
@@ -319,7 +325,11 @@ function MoreSheet({ items, meta, path, onClose, onReset }: { items: NavItem[]; 
             })}
           </div>
         )}
-        <div className="mt-4">
+        <div className="mt-4 flex items-center justify-between rounded-xl border border-zinc-200 px-3 py-2">
+          <span className="text-sm text-zinc-600">Language</span>
+          <LangSwitch />
+        </div>
+        <div className="mt-2">
           <InstallApp />
         </div>
         <div className="mt-2 grid grid-cols-2 gap-2">

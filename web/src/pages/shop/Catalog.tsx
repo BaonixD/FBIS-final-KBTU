@@ -84,7 +84,7 @@ export default function CatalogPage() {
       ) : (
         <>
           <div className="mt-4 mb-2 text-xs text-zinc-500">
-            {data.rows.length} product{data.rows.length === 1 ? '' : 's'}{cat && ` in ${cat}`} · most popular first
+            {`${data.rows.length} ${data.rows.length === 1 ? 'product' : 'products'}${cat ? ` in ${cat}` : ''} · most popular first`}
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {data.rows.slice(0, shown).map((p) => (

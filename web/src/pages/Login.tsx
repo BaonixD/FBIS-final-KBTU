@@ -2,6 +2,7 @@ import { motion } from 'motion/react'
 import { KeyRound } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Button } from '../components/ui'
+import LangSwitch from '../components/LangSwitch'
 import { useAuth } from '../lib/auth'
 
 export default function LoginPage() {
@@ -67,6 +68,9 @@ export default function LoginPage() {
             <KeyRound className="size-4" /> Sign in
           </Button>
         </form>
+        <div className="mt-4 flex justify-center">
+          <LangSwitch />
+        </div>
 
       </motion.div>
     </div>

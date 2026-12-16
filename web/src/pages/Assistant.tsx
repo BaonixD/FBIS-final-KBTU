@@ -167,7 +167,7 @@ function Bubble({ m }: { m: Msg }) {
   if (m.role === 'user')
     return (
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-end">
-        <div className="max-w-[85%] rounded-2xl rounded-br-md bg-zinc-900 px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap text-white sm:text-sm">{m.content}</div>
+        <div translate="no" className="max-w-[85%] rounded-2xl rounded-br-md bg-zinc-900 px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap text-white sm:text-sm">{m.content}</div>
         <div className="mt-1 pr-1 text-[10.5px] text-zinc-400 tabular-nums">{time}</div>
       </motion.div>
     )
@@ -190,7 +190,7 @@ function Bubble({ m }: { m: Msg }) {
             </button>
           </div>
         ) : (
-          <div className="w-fit max-w-full rounded-2xl rounded-tl-md border border-zinc-200/80 bg-white px-4 py-3 text-[15px] leading-relaxed text-zinc-800 shadow-sm sm:text-sm">
+          <div translate="no" className="w-fit max-w-full rounded-2xl rounded-tl-md border border-zinc-200/80 bg-white px-4 py-3 text-[15px] leading-relaxed text-zinc-800 shadow-sm sm:text-sm">
             <Rich text={m.content} />
           </div>
         )}

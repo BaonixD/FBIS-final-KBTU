@@ -74,7 +74,7 @@ export function Recommendations({ items, title = 'Often bought together' }: { it
           <BrainCircuit className="size-3.5" />
         </span>
         <h2 className="text-sm font-semibold">{title}</h2>
-        <span className="text-[11px] text-zinc-400">from {'>'}4,000 past orders</span>
+        <span className="text-[11px] text-zinc-400">{'from >4,000 past orders'}</span>
       </div>
       <div className="-mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] after:w-1 after:shrink-0 sm:mx-0 sm:grid sm:grid-cols-4 sm:px-0 sm:after:hidden">
         {items.map((r) => (

@@ -2,6 +2,7 @@ import { ArrowRight, Sparkles } from 'lucide-react'
 import { useSyncExternalStore, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { post } from '../lib/api'
+import { tr } from '../lib/i18n'
 import { Card } from './ui'
 
 /* ---------- conversation store: kept for the browser tab, so leaving the page does not lose the chat ---------- */
@@ -38,7 +39,7 @@ export function useChat() {
 
 /** Sends the question with the earlier turns; Gemini 2.5 Flash answers from live shop data (ai_chat.py). */
 export async function ask(question: string) {
-  const q = question.trim()
+  const q = tr(question.trim())
   if (!q || chat.busy) return
   const msgs: Msg[] = [...chat.msgs.filter((m) => !m.error), { role: 'user', content: q, at: Date.now() }]
   set({ msgs, busy: true })

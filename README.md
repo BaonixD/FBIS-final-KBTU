@@ -19,6 +19,8 @@ All three demo accounts use the same password.
 
 Type the username and the password on the sign-in page.
 
+The site has three languages: English, Russian and Kazakh. Use the **EN / RU / KZ** switch on the sign-in page, in the menu or in the shop header.
+
 ## 💻 Run on your computer
 
 1. Install Python 3.12.

@@ -5,6 +5,7 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { Toaster } from 'sonner'
 import { cn } from '../lib/cn'
 import { useCart } from '../lib/shop'
+import LangSwitch from './LangSwitch'
 
 const TABS = [
   { to: '/shop', label: 'Shop', icon: Store },
@@ -33,7 +34,8 @@ export function ShopLayout({ children }: { children: ReactNode }) {
             <div className="text-sm font-semibold">Home Goods</div>
             <div className="text-[11px] text-zinc-500">Kitchen & home · Almaty</div>
           </div>
-          <NavLink to="/cart" className="relative ml-auto grid size-9 place-items-center rounded-full hover:bg-zinc-100" aria-label="Cart">
+          <LangSwitch className="ml-auto" />
+          <NavLink to="/cart" className="relative grid size-9 place-items-center rounded-full hover:bg-zinc-100" aria-label="Cart">
             <ShoppingBag className="size-5" strokeWidth={1.8} />
             <CountBadge n={count} className="absolute -top-0.5 -right-0.5" />
           </NavLink>
