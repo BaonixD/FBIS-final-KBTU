@@ -31,7 +31,7 @@ export default function ShopProductPage() {
           <h1 className="mt-1 text-xl font-semibold tracking-tight">{p.name}</h1>
           <Price p={p} className="mt-3 text-2xl" />
           {data.promotion && p.promo_price < p.price && (
-            <div className="mt-1 text-xs text-rose-600">{data.promotion.name}: −{data.promotion.discount_pct}% for you</div>
+            <div className="mt-1 text-xs text-rose-600">Your price, −{data.promotion.discount_pct}% included</div>
           )}
           <div className="mt-3 flex flex-wrap gap-1.5">
             {out ? <Badge tone="red" dot>Out of stock</Badge> : p.low ? <Badge tone="amber" dot>Only {p.available} left</Badge> : <Badge tone="green" dot>In stock · {p.available}</Badge>}

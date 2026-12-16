@@ -1,12 +1,14 @@
-import { Search, Sparkles, X } from 'lucide-react'
+import { Search, X } from 'lucide-react'
 import { useDeferredValue, useState } from 'react'
 import { ProductCard } from '../../components/shop'
 import { Skeleton } from '../../components/ui'
 import { useApi } from '../../lib/api'
+import { useUser } from '../../lib/auth'
 import { cn } from '../../lib/cn'
 import type { Catalog } from '../../lib/shop'
 
 export default function CatalogPage() {
+  const user = useUser()
   const [q, setQ] = useState('')
   const [cat, setCat] = useState('')
   const query = useDeferredValue(q.trim())
@@ -16,11 +18,23 @@ export default function CatalogPage() {
   return (
     <div>
       {data?.promotion && (
-        <div className="mb-4 flex items-center gap-3 rounded-2xl bg-zinc-900 px-4 py-3 text-white">
-          <Sparkles className="size-5 shrink-0 text-amber-300" />
-          <div className="min-w-0 text-sm">
-            <div className="font-semibold">{data.promotion.name}: −{data.promotion.discount_pct}% for you</div>
-            <div className="text-xs text-zinc-300">Applied to every product automatically, no code needed.</div>
+        // a plain coupon: the discount on the left stub, a short note on the right
+        <div className="relative mb-4 flex overflow-hidden rounded-2xl border border-zinc-200 bg-white">
+          <div className="grid w-24 shrink-0 place-items-center bg-rose-50 py-3 text-rose-600">
+            <div className="text-center leading-none">
+              <div className="text-2xl font-bold tracking-tight tabular-nums">−{data.promotion.discount_pct}%</div>
+              <div className="mt-1 text-[10px] font-medium tracking-wide uppercase">off</div>
+            </div>
+          </div>
+          <div className="relative border-l border-dashed border-zinc-300">
+            <span className="absolute -top-2 -left-2 size-4 rounded-full border border-zinc-200 bg-zinc-50" />
+            <span className="absolute -bottom-2 -left-2 size-4 rounded-full border border-zinc-200 bg-zinc-50" />
+          </div>
+          <div className="min-w-0 px-4 py-3">
+            <div className="text-sm font-semibold text-zinc-950">Welcome back, {user.display_name}</div>
+            <div className="mt-0.5 text-xs leading-relaxed text-zinc-500">
+              Your discount is already in the prices below. No code needed.
+            </div>
           </div>
         </div>
       )}
