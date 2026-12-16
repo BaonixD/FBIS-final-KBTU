@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --color-ink: #0b0b0c;
+  --color-good: #059669;
+  --color-bad: #e11d48;
+  --color-warn: #d97706;
+  --color-accent: #4f46e5;
+}
+
+html {
+  font-feature-settings: "cv11", "ss01", "tnum";
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  @apply bg-zinc-50 text-zinc-900;
+}
+
+/* subtle dotted backdrop behind the content */
+.bg-dots {
+  background-image: radial-gradient(rgb(0 0 0 / 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* animated gradient border used by the "spotlight" cards */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.border-beam {
+  position: relative;
+}
+.border-beam::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--angle), transparent 0 70%, #6366f1 80%, #10b981 88%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: beam 4s linear infinite;
+  pointer-events: none;
+}
+@keyframes beam {
+  to { --angle: 360deg; }
+}
+
+/* shimmer on primary buttons */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.25) 50%, transparent 80%);
+  animation: shimmer 2.6s ease-in-out infinite;
+}
+@keyframes shimmer {
+  60%, 100% { transform: translateX(100%); }
+}
+
+/* scanner laser */
+@keyframes laser {
+  0% { top: 8%; }
+  50% { top: 88%; }
+  100% { top: 8%; }
+}
+.laser {
+  animation: laser 1.4s ease-in-out infinite;
+}
+
+.recharts-wrapper *:focus { outline: none; }
+
+::selection { background: #e0e7ff; }
+
+input[type="range"] { accent-color: #18181b; }

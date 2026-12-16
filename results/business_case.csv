@@ -1,0 +1,8 @@
+type,item,basis,tenge_per_year
+Benefit,"Orders no longer lost to stock-outs","357 orders worth 7,015,040 in 6 months; half won back at 19.1% margin",1338518
+Benefit,"Staff time saved","9,782 orders a year x 9 min = 1,467 h at 1500 per h",2200950
+Benefit,"Repricing of low-margin products","half of the gap to 5% margin on 16,425,580 yearly revenue",271760
+Cost,"Running cost (hosting, support)","35,000 a month",-420000
+Net,"Net yearly benefit","",3391228
+Cost,"One-off implementation cost","Part 2 budget",-2024000
+Result,"Payback period","7.2 months",

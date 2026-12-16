@@ -1,0 +1,301 @@
+product_id,sku,name,category,supplier_id,purchase_cost,sale_price,commission_pct,stock_qty,reorder_point
+1,HG-CK-0001,Frying pan premium,Cookware,1,10760,14090,10.0,4,2
+2,HG-CK-0002,Frying pan black,Cookware,1,6160,13090,10.0,5,2
+3,HG-CK-0003,Frying pan,Cookware,1,5430,8590,10.0,6,3
+4,HG-CK-0004,Frying pan compact,Cookware,8,8930,12690,10.0,3,2
+5,HG-CK-0005,Frying pan beige,Cookware,8,6680,12490,10.0,3,2
+6,HG-CK-0006,Frying pan grey,Cookware,1,7020,9290,10.0,8,5
+7,HG-CK-0007,Frying pan model C,Cookware,1,8280,14390,10.0,3,2
+8,HG-CK-0008,Frying pan white,Cookware,1,6180,8590,10.0,5,2
+9,HG-CK-0009,Frying pan red,Cookware,3,3490,7090,10.0,13,11
+10,HG-CK-0010,Frying pan large,Cookware,8,9690,13190,10.0,3,2
+11,HG-CK-0011,Saucepan model A,Cookware,1,5700,11990,10.0,3,2
+12,HG-CK-0012,Saucepan model B,Cookware,1,10090,12690,10.0,3,2
+13,HG-CK-0013,Saucepan black,Cookware,3,8070,13690,10.0,3,2
+14,HG-CK-0014,Saucepan green,Cookware,3,6650,11390,10.0,6,6
+15,HG-CK-0015,Saucepan large,Cookware,8,5910,8590,10.0,5,2
+16,HG-CK-0016,Saucepan small,Cookware,8,9790,14390,10.0,2,2
+17,HG-CK-0017,Saucepan beige,Cookware,1,7240,11290,10.0,5,2
+18,HG-CK-0018,Saucepan red,Cookware,8,3880,6590,10.0,5,4
+19,HG-CK-0019,Saucepan model C,Cookware,3,6360,11890,10.0,4,3
+20,HG-CK-0020,Saucepan premium,Cookware,1,9690,13390,10.0,3,2
+21,HG-CK-0021,"Kazan, cast iron small",Cookware,1,13100,19190,10.0,3,2
+22,HG-CK-0022,"Kazan, cast iron",Cookware,8,21910,32290,10.0,4,2
+23,HG-CK-0023,"Kazan, cast iron large",Cookware,1,9840,18090,10.0,5,2
+24,HG-CK-0024,"Kazan, cast iron red",Cookware,1,17680,29190,10.0,3,2
+25,HG-CK-0025,"Kazan, cast iron green",Cookware,8,16210,20290,10.0,3,2
+26,HG-CK-0026,"Kazan, cast iron beige",Cookware,8,11630,23690,10.0,1,2
+27,HG-CK-0027,"Kazan, cast iron black",Cookware,8,16280,31790,10.0,5,30
+28,HG-CK-0028,"Kazan, cast iron grey",Cookware,8,18220,30190,10.0,2,3
+29,HG-CK-0029,"Kazan, cast iron model C",Cookware,1,13780,20790,10.0,5,2
+30,HG-CK-0030,"Kazan, cast iron compact",Cookware,8,19110,24190,10.0,3,3
+31,HG-CK-0031,Wok premium,Cookware,4,4560,9890,10.0,6,3
+32,HG-CK-0032,Wok compact,Cookware,3,14160,19690,10.0,5,3
+33,HG-CK-0033,Wok black,Cookware,3,10330,18390,10.0,5,5
+34,HG-CK-0034,Wok classic,Cookware,3,7040,9790,10.0,3,2
+35,HG-CK-0035,Wok model B,Cookware,3,9510,15190,10.0,4,2
+36,HG-CK-0036,Wok beige,Cookware,4,14480,19090,10.0,2,2
+37,HG-CK-0037,Wok red,Cookware,3,5900,10890,10.0,5,2
+38,HG-CK-0038,Wok large,Cookware,3,5620,8990,10.0,10,8
+39,HG-CK-0039,Wok white,Cookware,3,12620,19690,10.0,4,2
+40,HG-CK-0040,Wok grey,Cookware,3,5900,9490,10.0,8,14
+41,HG-CK-0041,Baking tray beige,Cookware,4,3770,6190,10.0,45,35
+42,HG-CK-0042,Baking tray model B,Cookware,4,1930,3590,10.0,3,4
+43,HG-CK-0043,Baking tray model C,Cookware,3,2000,3090,10.0,4,3
+44,HG-CK-0044,Baking tray green,Cookware,3,2090,2990,10.0,5,4
+45,HG-CK-0045,Baking tray grey,Cookware,4,3140,4090,10.0,2,2
+46,HG-CK-0046,Baking tray small,Cookware,4,1830,3390,10.0,34,40
+47,HG-CK-0047,Baking tray premium,Cookware,4,2070,4090,10.0,4,2
+48,HG-CK-0048,Baking tray classic,Cookware,4,2600,4190,10.0,4,3
+49,HG-CK-0049,Baking tray large,Cookware,4,1970,3990,10.0,5,2
+50,HG-CK-0050,Baking tray red,Cookware,3,2870,4790,10.0,3,2
+51,HG-CK-0051,Grill pan premium,Cookware,8,7040,11490,10.0,8,6
+52,HG-CK-0052,Grill pan classic,Cookware,3,7030,11390,10.0,7,4
+53,HG-CK-0053,Grill pan small,Cookware,3,11130,14790,10.0,4,2
+54,HG-CK-0054,Grill pan black,Cookware,3,7750,9690,10.0,4,6
+55,HG-CK-0055,Grill pan,Cookware,3,16730,21590,10.0,3,3
+56,HG-CK-0056,Grill pan green,Cookware,3,7000,11190,10.0,3,5
+57,HG-CK-0057,Grill pan red,Cookware,3,15480,20190,10.0,7,4
+58,HG-CK-0058,Grill pan compact,Cookware,8,11040,13890,10.0,9,7
+59,HG-CK-0059,Grill pan model A,Cookware,8,15260,20990,10.0,5,2
+60,HG-CK-0060,Grill pan model C,Cookware,8,11380,14490,10.0,3,2
+61,HG-CK-0061,Pressure cooker white,Cookware,3,12700,19290,10.0,4,6
+62,HG-CK-0062,Pressure cooker grey,Cookware,3,12200,19290,10.0,5,2
+63,HG-CK-0063,Pressure cooker beige,Cookware,3,9420,19490,10.0,3,2
+64,HG-CK-0064,Pressure cooker small,Cookware,3,20980,26890,10.0,3,2
+65,HG-CK-0065,Pressure cooker,Cookware,3,14530,30690,10.0,6,4
+66,HG-CK-0066,Pressure cooker model C,Cookware,4,17900,27190,10.0,3,3
+67,HG-CK-0067,Pressure cooker model B,Cookware,4,20430,38590,10.0,3,2
+68,HG-CK-0068,Pressure cooker premium,Cookware,4,13850,23290,10.0,3,4
+69,HG-CK-0069,Pressure cooker red,Cookware,3,21790,28090,10.0,5,3
+70,HG-CK-0070,Pressure cooker classic,Cookware,3,12210,18190,10.0,4,2
+71,HG-ST-0071,"Canning jars, set of 6 black",Storage,2,2460,4790,10.0,4,2
+72,HG-ST-0072,"Canning jars, set of 6 model B",Storage,7,4450,5590,10.0,5,2
+73,HG-ST-0073,"Canning jars, set of 6 grey",Storage,7,3760,5790,10.0,5,2
+74,HG-ST-0074,"Canning jars, set of 6 small",Storage,7,3430,6790,10.0,4,2
+75,HG-ST-0075,"Canning jars, set of 6 beige",Storage,7,4690,6590,10.0,4,3
+76,HG-ST-0076,"Canning jars, set of 6 white",Storage,2,2990,4490,10.0,5,3
+77,HG-ST-0077,"Canning jars, set of 6 red",Storage,2,2830,4190,10.0,4,2
+78,HG-ST-0078,"Canning jars, set of 6 classic",Storage,7,2890,5290,10.0,4,2
+79,HG-ST-0079,"Canning jars, set of 6 model A",Storage,2,2290,3790,10.0,3,3
+80,HG-ST-0080,Glass food container set,Storage,7,6440,9890,10.0,0,2
+81,HG-ST-0081,Glass food container set classic,Storage,7,4170,5490,10.0,3,4
+82,HG-ST-0082,Glass food container set red,Storage,7,6540,8790,10.0,5,2
+83,HG-ST-0083,Glass food container set white,Storage,4,3790,7990,10.0,0,2
+84,HG-ST-0084,Glass food container set premium,Storage,7,8250,11290,10.0,2,2
+85,HG-ST-0085,Glass food container set beige,Storage,7,6000,11290,10.0,3,2
+86,HG-ST-0086,Glass food container set compact,Storage,4,5620,9690,10.0,4,2
+87,HG-ST-0087,Glass food container set model A,Storage,7,8430,11790,10.0,5,2
+88,HG-ST-0088,Glass food container set model C,Storage,7,8780,11090,10.0,4,7
+89,HG-ST-0089,Plastic container set classic,Storage,4,2630,5290,10.0,4,3
+90,HG-ST-0090,Plastic container set green,Storage,2,2940,5490,10.0,4,2
+91,HG-ST-0091,Plastic container set,Storage,4,2730,3690,10.0,4,2
+92,HG-ST-0092,Plastic container set white,Storage,2,2250,3290,10.0,2,4
+93,HG-ST-0093,Plastic container set red,Storage,2,2710,3590,10.0,2,2
+94,HG-ST-0094,Plastic container set small,Storage,2,2340,3690,10.0,5,2
+95,HG-ST-0095,Plastic container set grey,Storage,2,2890,5790,10.0,5,3
+96,HG-ST-0096,Plastic container set beige,Storage,2,2430,3090,10.0,3,12
+97,HG-ST-0097,Plastic container set black,Storage,2,1720,2590,10.0,7,5
+98,HG-ST-0098,Spice rack compact,Storage,2,2370,4990,10.0,3,2
+99,HG-ST-0099,Spice rack large,Storage,4,3090,3990,10.0,3,3
+100,HG-ST-0100,Spice rack red,Storage,2,2800,5790,10.0,4,3
+101,HG-ST-0101,Spice rack green,Storage,4,4860,7090,10.0,4,4
+102,HG-ST-0102,Spice rack model C,Storage,2,4270,7590,10.0,4,2
+103,HG-ST-0103,Spice rack model B,Storage,2,4160,7290,10.0,4,2
+104,HG-ST-0104,Spice rack black,Storage,2,3570,6790,10.0,2,2
+105,HG-ST-0105,Spice rack classic,Storage,2,5670,7390,10.0,3,2
+106,HG-ST-0106,Spice rack beige,Storage,2,4450,5990,10.0,5,2
+107,HG-ST-0107,Drawer organiser beige,Storage,4,3290,5190,10.0,6,3
+108,HG-ST-0108,Drawer organiser grey,Storage,2,2830,5090,10.0,3,2
+109,HG-ST-0109,Drawer organiser green,Storage,4,2260,2890,10.0,9,8
+110,HG-ST-0110,Drawer organiser model C,Storage,4,2780,5190,10.0,3,2
+111,HG-ST-0111,Drawer organiser compact,Storage,2,1470,3090,10.0,4,2
+112,HG-ST-0112,Drawer organiser red,Storage,2,3530,4890,10.0,2,2
+113,HG-ST-0113,Drawer organiser model A,Storage,4,2820,4190,10.0,2,3
+114,HG-ST-0114,Drawer organiser model B,Storage,2,3180,5390,10.0,4,2
+115,HG-ST-0115,Drawer organiser small,Storage,4,2380,3490,10.0,0,2
+116,HG-ST-0116,Vacuum storage bags classic,Storage,4,4010,5190,10.0,15,13
+117,HG-ST-0117,Vacuum storage bags large,Storage,4,3510,4790,10.0,5,2
+118,HG-ST-0118,Vacuum storage bags small,Storage,4,5180,6790,10.0,4,4
+119,HG-ST-0119,Vacuum storage bags black,Storage,4,4070,6290,10.0,1,2
+120,HG-ST-0120,Vacuum storage bags green,Storage,4,3720,5990,10.0,3,3
+121,HG-ST-0121,Vacuum storage bags grey,Storage,4,4470,5990,10.0,8,9
+122,HG-ST-0122,Vacuum storage bags white,Storage,4,3880,6090,10.0,6,23
+123,HG-ST-0123,Vacuum storage bags model A,Storage,4,1990,4090,10.0,1,4
+124,HG-ST-0124,Vacuum storage bags,Storage,4,2230,3890,10.0,3,3
+125,HG-ST-0125,Bread box white,Storage,2,4320,6990,10.0,5,2
+126,HG-ST-0126,Bread box classic,Storage,2,3730,6190,10.0,4,2
+127,HG-ST-0127,Bread box grey,Storage,4,7270,10090,10.0,2,4
+128,HG-ST-0128,Bread box green,Storage,4,6160,7890,10.0,3,2
+129,HG-ST-0129,Bread box small,Storage,4,7120,9490,10.0,4,2
+130,HG-ST-0130,Bread box large,Storage,2,5810,8190,10.0,3,2
+131,HG-ST-0131,Bread box black,Storage,4,4360,7890,10.0,4,2
+132,HG-ST-0132,Bread box compact,Storage,4,2980,5190,10.0,5,5
+133,HG-ST-0133,Bread box model C,Storage,2,6930,9290,10.0,5,2
+134,HG-KT-0134,Knife set model C,Kitchen tools,4,9410,18590,10.0,1,5
+135,HG-KT-0135,Knife set model B,Kitchen tools,4,5640,10290,10.0,19,22
+136,HG-KT-0136,Knife set,Kitchen tools,4,6160,10790,10.0,0,3
+137,HG-KT-0137,Knife set green,Kitchen tools,4,9390,11990,10.0,6,3
+138,HG-KT-0138,Knife set classic,Kitchen tools,3,5610,11490,10.0,7,5
+139,HG-KT-0139,Knife set premium,Kitchen tools,4,9790,20490,10.0,1,2
+140,HG-KT-0140,Knife set large,Kitchen tools,3,5310,10990,10.0,3,2
+141,HG-KT-0141,Knife set black,Kitchen tools,3,16120,20590,10.0,21,25
+142,HG-KT-0142,"Cutting board, bamboo small",Kitchen tools,4,2670,4990,10.0,3,3
+143,HG-KT-0143,"Cutting board, bamboo",Kitchen tools,2,3100,5990,10.0,6,3
+144,HG-KT-0144,"Cutting board, bamboo model C",Kitchen tools,4,3090,5990,10.0,2,5
+145,HG-KT-0145,"Cutting board, bamboo white",Kitchen tools,4,1400,2990,10.0,4,2
+146,HG-KT-0146,"Cutting board, bamboo grey",Kitchen tools,4,3910,5090,10.0,1,4
+147,HG-KT-0147,"Cutting board, bamboo compact",Kitchen tools,2,3020,4290,10.0,3,2
+148,HG-KT-0148,"Cutting board, bamboo model A",Kitchen tools,2,3850,5190,10.0,4,2
+149,HG-KT-0149,"Cutting board, bamboo black",Kitchen tools,2,2160,2990,10.0,3,2
+150,HG-KT-0150,"Grater, 4-sided large",Kitchen tools,4,1150,1690,10.0,3,5
+151,HG-KT-0151,"Grater, 4-sided model C",Kitchen tools,4,2660,3590,10.0,3,3
+152,HG-KT-0152,"Grater, 4-sided classic",Kitchen tools,2,1510,2590,10.0,2,2
+153,HG-KT-0153,"Grater, 4-sided",Kitchen tools,2,2000,3290,10.0,4,2
+154,HG-KT-0154,"Grater, 4-sided red",Kitchen tools,2,2310,2990,10.0,7,5
+155,HG-KT-0155,"Grater, 4-sided model B",Kitchen tools,2,1990,2690,10.0,2,2
+156,HG-KT-0156,"Grater, 4-sided green",Kitchen tools,4,1240,2290,10.0,4,3
+157,HG-KT-0157,"Grater, 4-sided premium",Kitchen tools,2,1340,2190,10.0,3,2
+158,HG-KT-0158,Kitchen scale model C,Kitchen tools,4,2600,4890,10.0,3,2
+159,HG-KT-0159,Kitchen scale classic,Kitchen tools,4,4320,5690,10.0,3,3
+160,HG-KT-0160,Kitchen scale premium,Kitchen tools,4,4320,6790,10.0,3,3
+161,HG-KT-0161,Kitchen scale green,Kitchen tools,4,3090,4390,10.0,4,2
+162,HG-KT-0162,Kitchen scale red,Kitchen tools,4,3680,6790,10.0,4,3
+163,HG-KT-0163,Kitchen scale,Kitchen tools,4,4510,7190,10.0,5,4
+164,HG-KT-0164,Kitchen scale model A,Kitchen tools,4,2400,4490,10.0,4,2
+165,HG-KT-0165,Kitchen scale large,Kitchen tools,4,3610,5490,10.0,1,5
+166,HG-KT-0166,Silicone spatula set model B,Kitchen tools,4,1520,2790,10.0,3,3
+167,HG-KT-0167,Silicone spatula set classic,Kitchen tools,4,2380,4190,10.0,4,2
+168,HG-KT-0168,Silicone spatula set red,Kitchen tools,4,1840,2590,10.0,3,6
+169,HG-KT-0169,Silicone spatula set green,Kitchen tools,4,3320,4190,10.0,4,3
+170,HG-KT-0170,Silicone spatula set small,Kitchen tools,4,3630,4890,10.0,11,6
+171,HG-KT-0171,Silicone spatula set large,Kitchen tools,4,1400,2690,10.0,3,2
+172,HG-KT-0172,Silicone spatula set model C,Kitchen tools,4,2060,4090,10.0,1,4
+173,HG-KT-0173,Silicone spatula set model A,Kitchen tools,4,3170,4890,10.0,11,10
+174,HG-KT-0174,Garlic press premium,Kitchen tools,4,1550,2690,10.0,14,19
+175,HG-KT-0175,Garlic press small,Kitchen tools,4,1570,2090,10.0,3,4
+176,HG-KT-0176,Garlic press large,Kitchen tools,4,2140,3590,10.0,1,2
+177,HG-KT-0177,Garlic press model A,Kitchen tools,4,2000,2890,10.0,0,3
+178,HG-KT-0178,Garlic press black,Kitchen tools,2,1230,1890,10.0,4,2
+179,HG-KT-0179,Garlic press,Kitchen tools,2,920,1690,10.0,5,2
+180,HG-KT-0180,Garlic press beige,Kitchen tools,4,2180,2990,10.0,3,2
+181,HG-KT-0181,Garlic press compact,Kitchen tools,2,2000,3390,10.0,3,2
+182,HG-KT-0182,Can opener beige,Kitchen tools,4,1800,3390,10.0,3,2
+183,HG-KT-0183,Can opener small,Kitchen tools,4,970,1990,10.0,2,2
+184,HG-KT-0184,Can opener model C,Kitchen tools,4,870,1790,10.0,5,4
+185,HG-KT-0185,Can opener green,Kitchen tools,2,1590,2290,10.0,3,2
+186,HG-KT-0186,Can opener classic,Kitchen tools,2,1130,2090,10.0,1,4
+187,HG-KT-0187,Can opener large,Kitchen tools,4,1780,2890,10.0,3,2
+188,HG-KT-0188,Can opener,Kitchen tools,4,2390,3290,10.0,4,3
+189,HG-KT-0189,Can opener black,Kitchen tools,4,1540,2390,10.0,7,17
+190,HG-TW-0190,Piala set of 6 classic,Tableware,1,3460,4990,10.0,3,2
+191,HG-TW-0191,Piala set of 6 beige,Tableware,1,7240,11490,10.0,2,2
+192,HG-TW-0192,Piala set of 6 white,Tableware,1,4970,7490,10.0,11,13
+193,HG-TW-0193,Piala set of 6 black,Tableware,7,6580,9890,10.0,3,3
+194,HG-TW-0194,Piala set of 6,Tableware,7,3690,4690,10.0,1,2
+195,HG-TW-0195,Piala set of 6 large,Tableware,1,8260,11990,10.0,4,2
+196,HG-TW-0196,Piala set of 6 small,Tableware,7,6180,8590,10.0,4,2
+197,HG-TW-0197,Piala set of 6 model B,Tableware,1,5310,7790,10.0,4,2
+198,HG-TW-0198,Piala set of 6 grey,Tableware,1,3620,5490,10.0,1,2
+199,HG-TW-0199,Tea set black,Tableware,1,10050,15990,10.0,4,2
+200,HG-TW-0200,Tea set model A,Tableware,1,14750,22790,10.0,4,2
+201,HG-TW-0201,Tea set red,Tableware,7,5730,10490,10.0,3,2
+202,HG-TW-0202,Tea set green,Tableware,7,15230,25490,10.0,3,2
+203,HG-TW-0203,Tea set large,Tableware,1,13010,20190,10.0,4,2
+204,HG-TW-0204,Tea set premium,Tableware,1,6290,9890,10.0,3,2
+205,HG-TW-0205,Tea set classic,Tableware,7,14070,19590,10.0,6,5
+206,HG-TW-0206,Tea set white,Tableware,1,6810,13490,10.0,3,2
+207,HG-TW-0207,Tea set small,Tableware,7,11430,16390,10.0,2,2
+208,HG-TW-0208,"Plate set, 12 pcs",Tableware,7,7340,13690,10.0,5,3
+209,HG-TW-0209,"Plate set, 12 pcs premium",Tableware,7,7240,14490,10.0,3,2
+210,HG-TW-0210,"Plate set, 12 pcs model C",Tableware,1,10550,14990,10.0,4,2
+211,HG-TW-0211,"Plate set, 12 pcs grey",Tableware,1,8610,13790,10.0,5,2
+212,HG-TW-0212,"Plate set, 12 pcs white",Tableware,1,7370,11390,10.0,6,3
+213,HG-TW-0213,"Plate set, 12 pcs beige",Tableware,7,7100,10690,10.0,4,3
+214,HG-TW-0214,"Plate set, 12 pcs model B",Tableware,1,11130,20090,10.0,3,2
+215,HG-TW-0215,"Plate set, 12 pcs classic",Tableware,1,9310,12790,10.0,2,2
+216,HG-TW-0216,"Plate set, 12 pcs large",Tableware,1,10840,19490,10.0,2,6
+217,HG-TW-0217,Glass set of 6 small,Tableware,7,3810,5290,10.0,3,2
+218,HG-TW-0218,Glass set of 6 model C,Tableware,7,3410,5990,10.0,2,2
+219,HG-TW-0219,Glass set of 6 classic,Tableware,7,4810,8890,10.0,5,3
+220,HG-TW-0220,Glass set of 6 premium,Tableware,7,3470,4790,10.0,2,2
+221,HG-TW-0221,Glass set of 6 model A,Tableware,7,3220,5190,10.0,0,2
+222,HG-TW-0222,Glass set of 6 white,Tableware,7,3830,5590,10.0,3,3
+223,HG-TW-0223,Glass set of 6 compact,Tableware,7,2930,6190,10.0,3,2
+224,HG-TW-0224,Glass set of 6 model B,Tableware,7,6280,8290,10.0,4,3
+225,HG-TW-0225,Glass set of 6 large,Tableware,7,3070,3990,10.0,4,2
+226,HG-TW-0226,"Cutlery set, 24 pcs compact",Tableware,8,8980,15090,10.0,12,7
+227,HG-TW-0227,"Cutlery set, 24 pcs white",Tableware,3,13560,18090,10.0,5,2
+228,HG-TW-0228,"Cutlery set, 24 pcs green",Tableware,3,13050,19390,10.0,3,3
+229,HG-TW-0229,"Cutlery set, 24 pcs premium",Tableware,8,8640,18290,10.0,5,2
+230,HG-TW-0230,"Cutlery set, 24 pcs small",Tableware,3,6990,10090,10.0,2,2
+231,HG-TW-0231,"Cutlery set, 24 pcs black",Tableware,3,14270,19990,10.0,0,2
+232,HG-TW-0232,"Cutlery set, 24 pcs model A",Tableware,8,14150,19690,10.0,4,2
+233,HG-TW-0233,"Cutlery set, 24 pcs beige",Tableware,8,8900,12790,10.0,8,3
+234,HG-TW-0234,"Cutlery set, 24 pcs classic",Tableware,3,5550,7590,10.0,3,2
+235,HG-TW-0235,Serving tray red,Tableware,2,3600,5390,10.0,3,2
+236,HG-TW-0236,Serving tray classic,Tableware,1,4870,8990,10.0,4,3
+237,HG-TW-0237,Serving tray green,Tableware,2,3990,5890,10.0,4,2
+238,HG-TW-0238,Serving tray white,Tableware,2,2770,5990,10.0,5,3
+239,HG-TW-0239,Serving tray grey,Tableware,1,7730,11190,10.0,3,2
+240,HG-TW-0240,Serving tray model B,Tableware,2,3590,4590,10.0,5,2
+241,HG-TW-0241,Serving tray large,Tableware,2,5490,9090,10.0,2,2
+242,HG-TW-0242,Serving tray compact,Tableware,2,4330,7690,10.0,2,2
+243,HG-TW-0243,Serving tray black,Tableware,2,5350,10790,10.0,2,2
+244,HG-CL-0244,"Microfibre cloths, 10 pcs model C",Cleaning,6,1120,1490,8.0,5,2
+245,HG-CL-0245,"Microfibre cloths, 10 pcs red",Cleaning,6,2350,3290,8.0,5,2
+246,HG-CL-0246,"Microfibre cloths, 10 pcs classic",Cleaning,6,1660,3090,8.0,3,3
+247,HG-CL-0247,"Microfibre cloths, 10 pcs beige",Cleaning,6,990,1890,8.0,3,2
+248,HG-CL-0248,"Microfibre cloths, 10 pcs compact",Cleaning,6,2040,2890,8.0,6,10
+249,HG-CL-0249,"Microfibre cloths, 10 pcs",Cleaning,6,2140,2790,8.0,3,2
+250,HG-CL-0250,"Microfibre cloths, 10 pcs green",Cleaning,6,1270,2090,8.0,5,3
+251,HG-CL-0251,"Microfibre cloths, 10 pcs premium",Cleaning,6,1470,2990,8.0,4,2
+252,HG-CL-0252,Dish rack red,Cleaning,6,5540,7190,8.0,4,3
+253,HG-CL-0253,Dish rack compact,Cleaning,4,4060,5490,8.0,3,2
+254,HG-CL-0254,Dish rack green,Cleaning,4,5490,9790,8.0,3,3
+255,HG-CL-0255,Dish rack white,Cleaning,6,5440,8790,8.0,3,2
+256,HG-CL-0256,Dish rack grey,Cleaning,4,3780,4790,8.0,24,46
+257,HG-CL-0257,Dish rack small,Cleaning,4,7180,9790,8.0,8,8
+258,HG-CL-0258,Dish rack model B,Cleaning,4,2670,4490,8.0,0,3
+259,HG-CL-0259,Dish rack classic,Cleaning,4,4420,7190,8.0,16,15
+260,HG-CL-0260,Mop with bucket model C,Cleaning,6,9830,12590,8.0,4,2
+261,HG-CL-0261,Mop with bucket green,Cleaning,6,8130,15190,8.0,3,3
+262,HG-CL-0262,Mop with bucket premium,Cleaning,6,7840,12690,8.0,5,2
+263,HG-CL-0263,Mop with bucket red,Cleaning,6,6390,12790,8.0,5,5
+264,HG-CL-0264,Mop with bucket black,Cleaning,6,8730,15490,8.0,5,2
+265,HG-CL-0265,Mop with bucket grey,Cleaning,6,4310,7990,8.0,2,2
+266,HG-CL-0266,Mop with bucket model A,Cleaning,6,6150,10490,8.0,4,2
+267,HG-CL-0267,Mop with bucket,Cleaning,6,8690,12290,8.0,6,4
+268,HG-CL-0268,"Sponges, 20 pcs premium",Cleaning,6,1090,1790,8.0,4,2
+269,HG-CL-0269,"Sponges, 20 pcs black",Cleaning,6,1380,2790,8.0,2,2
+270,HG-CL-0270,"Sponges, 20 pcs model A",Cleaning,6,1810,2290,8.0,5,3
+271,HG-CL-0271,"Sponges, 20 pcs model C",Cleaning,6,880,1590,8.0,6,6
+272,HG-CL-0272,"Sponges, 20 pcs green",Cleaning,6,2140,2890,8.0,20,8
+273,HG-CL-0273,"Sponges, 20 pcs beige",Cleaning,6,1690,2490,8.0,5,2
+274,HG-CL-0274,"Sponges, 20 pcs",Cleaning,6,910,1590,8.0,5,2
+275,HG-CL-0275,"Sponges, 20 pcs red",Cleaning,6,1430,2690,8.0,3,2
+276,HG-TX-0276,"Kitchen towels, 4 pcs model C",Textiles,5,2770,3490,12.0,9,8
+277,HG-TX-0277,"Kitchen towels, 4 pcs grey",Textiles,5,3210,4390,12.0,5,2
+278,HG-TX-0278,"Kitchen towels, 4 pcs small",Textiles,5,2250,4790,12.0,0,2
+279,HG-TX-0279,"Kitchen towels, 4 pcs red",Textiles,5,2760,3790,12.0,3,2
+280,HG-TX-0280,"Kitchen towels, 4 pcs white",Textiles,5,1430,2590,12.0,6,5
+281,HG-TX-0281,"Kitchen towels, 4 pcs classic",Textiles,5,3250,5090,12.0,3,5
+282,HG-TX-0282,"Kitchen towels, 4 pcs",Textiles,5,3040,4190,12.0,3,2
+283,HG-TX-0283,Apron model A,Textiles,5,3220,4090,12.0,6,4
+284,HG-TX-0284,Apron model B,Textiles,5,4480,5990,12.0,5,14
+285,HG-TX-0285,Apron grey,Textiles,5,3060,4890,12.0,3,2
+286,HG-TX-0286,Apron model C,Textiles,5,1360,2790,12.0,3,2
+287,HG-TX-0287,Apron,Textiles,5,1490,2690,12.0,4,2
+288,HG-TX-0288,Apron small,Textiles,5,2510,3790,12.0,4,2
+289,HG-TX-0289,Apron beige,Textiles,5,2720,4090,12.0,11,4
+290,HG-TX-0290,Tablecloth 150x220 large,Textiles,5,6770,8890,12.0,10,7
+291,HG-TX-0291,Tablecloth 150x220 compact,Textiles,5,4970,8090,12.0,3,2
+292,HG-TX-0292,Tablecloth 150x220 black,Textiles,5,6560,11590,12.0,5,2
+293,HG-TX-0293,Tablecloth 150x220 premium,Textiles,5,6450,10990,12.0,5,2
+294,HG-TX-0294,Tablecloth 150x220 small,Textiles,5,6950,11190,12.0,4,2
+295,HG-TX-0295,Tablecloth 150x220 model B,Textiles,5,6140,12490,12.0,15,9
+296,HG-TX-0296,Tablecloth 150x220 grey,Textiles,5,6860,11690,12.0,2,2
+297,HG-TX-0297,"Oven mitts, pair model B",Textiles,5,2260,2990,12.0,5,2
+298,HG-TX-0298,"Oven mitts, pair",Textiles,5,2950,4190,12.0,4,5
+299,HG-TX-0299,"Oven mitts, pair model C",Textiles,5,2020,3490,12.0,3,2
+300,HG-TX-0300,"Oven mitts, pair classic",Textiles,5,1490,2390,12.0,2,2
