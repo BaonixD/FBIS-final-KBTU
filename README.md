@@ -36,6 +36,38 @@ python business_case.py      # Part 4 business case from the data
 To change the interface: `cd web && npm install && npm run dev` (opens on :5173 and calls the
 API on :8000), then `npm run build` to update `web/dist`.
 
+## Deploy (Docker, Dokploy)
+
+One container serves the API and the built web app (`web/dist` is committed, so the image needs no Node).
+
+```
+docker build -t home-goods-shop .
+docker run -p 8000:8000 -e SESSION_SECRET=change-me home-goods-shop   # http://localhost:8000
+```
+
+**Dokploy:** create an *Application* → Provider *GitHub*, this repository, branch `main`, build path `/` →
+Build Type *Dockerfile* → *Environment* (below) → *Domains*: your domain, container port **8000**, HTTPS on →
+*Deploy*. With the *On Push* trigger every push to `main` deploys again.
+
+| Variable | Value | Why |
+|---|---|---|
+| `SESSION_SECRET` | a long random string, e.g. `python -c "import secrets; print(secrets.token_hex(32))"` | signs the sign-in cookie; without it every restart signs everyone out |
+| `COOKIE_SECURE` | `1` when the site is on HTTPS | the cookie is then sent over HTTPS only |
+| `GEMINI_API_KEY` | key from https://aistudio.google.com/apikey | the AI assistant; everything else works without it |
+| `FRESH_DATA_ON_START` | `1` (default) or `0` | `1` rebuilds the demo data up to the moment the container starts, so *today* always has orders |
+| `TZ` | `Asia/Almaty` (set in the image) | "today", the 22-hour late mark and the 24-hour courier rule use local time |
+
+Notes: one container and one worker, because the data is one SQLite file inside it. Demo changes live
+until the next restart or deploy, which rebuilds the data (as *Reset demo data* does).
+
+## Install on a phone (PWA)
+
+The site is a Progressive Web App: a manifest, icons and a service worker (`web/public/`). On HTTPS (or
+localhost) it can be installed: Android / Chrome shows **Install the app** in *Account* (customer) and in the
+*More* sheet (staff, manager); on iPhone, Safari → Share → *Add to Home Screen*. It then opens full screen
+from its own icon. The service worker keeps the app shell and built files for a fast start; shop data
+(`/api`) always comes from the server, never from a cache.
+
 ## Demo script (4–5 minutes)
 
 Before recording, press **Reset demo data** at the bottom of the sidebar (or run `python generate_data.py`).

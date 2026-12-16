@@ -20,6 +20,7 @@ import core
 ITERATIONS = 200_000
 COOKIE = "session"
 SECRET = (os.environ.get("SESSION_SECRET") or secrets.token_hex(32)).encode()
+SECURE = os.environ.get("COOKIE_SECURE") == "1"  # on HTTPS hosting the cookie is sent over HTTPS only
 
 # Demo logins (also in README.md). Not real secrets: the database is synthetic.
 DEMO_USERS = [
@@ -148,13 +149,13 @@ def login(body: Login, response: Response):
         con.close()
     if u is None or not verify_password(body.password, u["password_hash"]):
         raise HTTPException(401, "Wrong username or password.")
-    response.set_cookie(COOKIE, sign(u["user_id"]), httponly=True, samesite="lax", max_age=7 * 24 * 3600)
+    response.set_cookie(COOKIE, sign(u["user_id"]), httponly=True, samesite="lax", secure=SECURE, max_age=7 * 24 * 3600)
     return {k: u[k] for k in ("user_id", "username", "role", "display_name", "customer_id")}
 
 
 @router.post("/logout")
 def logout(response: Response):
-    response.delete_cookie(COOKIE)
+    response.delete_cookie(COOKIE, httponly=True, samesite="lax", secure=SECURE)
     return {"ok": True}
 
 

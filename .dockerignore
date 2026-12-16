@@ -1,0 +1,9 @@
+.git
+.env
+.claude
+.venv
+.pytest_cache
+**/__pycache__
+web/node_modules
+tests
+screens

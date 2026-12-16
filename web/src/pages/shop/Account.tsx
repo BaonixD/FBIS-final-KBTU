@@ -1,4 +1,5 @@
 import { LogOut, MapPin, Sparkles } from 'lucide-react'
+import { InstallApp } from '../../components/InstallApp'
 import { Badge, Button, Skeleton } from '../../components/ui'
 import { useApi } from '../../lib/api'
 import { useAuth } from '../../lib/auth'
@@ -32,6 +33,9 @@ export default function AccountPage() {
             </span>
           </div>
         )}
+      </div>
+      <div className="mt-4">
+        <InstallApp />
       </div>
       <Button variant="secondary" className="mt-4 w-full" onClick={logout}>
         <LogOut className="size-4" /> Sign out

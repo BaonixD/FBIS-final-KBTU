@@ -194,6 +194,26 @@ def favicon():
     return FileResponse(DIST / "favicon.svg")
 
 
+# PWA files: the app manifest, the service worker (must sit at the root to control the whole app) and icons
+@app.get("/manifest.webmanifest", include_in_schema=False)
+def manifest():
+    return FileResponse(DIST / "manifest.webmanifest", media_type="application/manifest+json")
+
+
+@app.get("/sw.js", include_in_schema=False)
+def service_worker():
+    return FileResponse(DIST / "sw.js", media_type="text/javascript", headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/apple-touch-icon.png", include_in_schema=False)
+def apple_touch_icon():
+    return FileResponse(DIST / "apple-touch-icon.png")
+
+
+if (DIST / "icons").exists():
+    app.mount("/icons", StaticFiles(directory=DIST / "icons"), name="icons")
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="127.0.0.1", port=8000)

@@ -22,6 +22,7 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { api, post, type Meta, type Result } from '../lib/api'
 import { AlertsBell } from './AlertsBell'
+import { InstallApp } from './InstallApp'
 import { canSee, ROLE_LABEL, useAuth, useUser } from '../lib/auth'
 import { cn } from '../lib/cn'
 
@@ -318,7 +319,10 @@ function MoreSheet({ items, meta, path, onClose, onReset }: { items: NavItem[]; 
             })}
           </div>
         )}
-        <div className="mt-4 grid grid-cols-2 gap-2">
+        <div className="mt-4">
+          <InstallApp />
+        </div>
+        <div className="mt-2 grid grid-cols-2 gap-2">
           {onReset && (
             <button onClick={onReset} className="flex h-11 items-center justify-center gap-2 rounded-xl border border-zinc-200 text-sm text-zinc-600 active:bg-zinc-50">
               <RotateCcw className="size-4" /> Reset demo
