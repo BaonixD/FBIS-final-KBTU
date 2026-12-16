@@ -79,7 +79,7 @@ customer_id,name,phone,city,first_order_date
 78,Aigerim M.,+7 *** *** 27 34,Karaganda,2026-06-03
 79,Zhanna G.,+7 *** *** 14 45,Shymkent,2026-06-04
 80,Madina T.,+7 *** *** 93 41,Atyrau,2026-06-04
-81,Madina D.,+7 *** *** 62 17,Astana,2026-06-04
+81,Ilyas,+7 *** *** 62 17,Astana,2026-06-04
 82,Arman D.,+7 *** *** 83 90,Astana,2026-06-04
 83,Arman I.,+7 *** *** 84 10,Almaty,2026-06-04
 84,Arman G.,+7 *** *** 51 46,Karaganda,2026-06-04
@@ -3873,3 +3873,12 @@ customer_id,name,phone,city,first_order_date
 3872,Zhanna K.,+7 *** *** 28 51,Atyrau,2026-12-15
 3873,Dana O.,+7 *** *** 77 57,Almaty,2026-12-15
 3874,Marat M.,+7 *** *** 72 98,Almaty,2026-12-15
+3875,Dana I.,+7 *** *** 93 81,Aktobe,2026-12-16
+3876,Zarina B.,+7 *** *** 64 12,Shymkent,2026-12-16
+3877,Daniyar S.,+7 *** *** 86 94,Almaty,2026-12-16
+3878,Aliya N.,+7 *** *** 45 79,Almaty,2026-12-16
+3879,Asel A.,+7 *** *** 60 86,Almaty,2026-12-16
+3880,Olga K.,+7 *** *** 28 73,Almaty,2026-12-16
+3881,Timur G.,+7 *** *** 88 66,Pavlodar,2026-12-16
+3882,Yerlan A.,+7 *** *** 56 30,Karaganda,2026-12-16
+3883,Kamila Z.,+7 *** *** 60 57,Shymkent,2026-12-16

@@ -187,7 +187,7 @@ data the pairs mostly follow popularity; on real orders the same rule finds real
 
 ### Final demo story (5 minutes)
 
-1. **Customer, phone width.** Sign in as `customer` (Madina D., a *Sleeping* customer). The banner and prices
+1. **Customer, phone width.** Sign in as `customer` (Ilyas, a *Sleeping* customer). The banner and prices
    show −10%. Search "frying pan model", open *Frying pan model C* ("Only 3 left"), see *Often bought together*,
    add to cart. The cart shows the promotion line. *Place order*, then *Pay (test)*. *My orders* shows the order as
    placed → paid.
@@ -196,7 +196,7 @@ data the pairs mostly follow popularity; on real orders the same rule finds real
 3. **Manager.** Sign in as `manager`. The *Today* strip shows the order, the shipped revenue and the alert.
    Open the bell → *Reorder*: the forecast's calculation for that pan → *Draft order* → approve it.
    *AI forecast*: ask the assistant "What should I reorder this week, and why?".
-   *Customers*: Madina is now VIP (3 orders, 62,410 ₸), the promotion shows 1 order used.
+   *Customers*: Ilyas is now VIP (3 orders, 62,410 ₸), the promotion shows 1 order used.
    The next day the courier's confirmation moves the order to *delivered* in *My orders*.
    *Reset demo data* at the end.
 

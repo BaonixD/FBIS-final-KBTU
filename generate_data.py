@@ -466,6 +466,12 @@ import auth  # noqa: E402
 con.row_factory = sqlite3.Row
 auth.seed_users(con)
 con.row_factory = None
+# seed_users renames the demo customer: write customers.csv again so the CSV matches the database
+cols = tables["customers"][1]
+with open(DATA / "customers.csv", "w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(cols)
+    w.writerows(con.execute(f"SELECT {','.join(cols)} FROM customers ORDER BY customer_id"))
 
 # ---------------------------------------------------------------- incoming orders for the live demo
 # A Kaspi export with today's newest orders (the last 4 hours), imported through the prototype.

@@ -131,19 +131,19 @@ Which products are at or below their reorder point, and how many days of stock a
 | sku | name | supplier | stock_qty | reorder_point | on_order | sold_per_day | days_of_cover |
 |---|---|---|---|---|---|---|---|
 | HG-TX-0278 | Kitchen towels, 4 pcs small | Shymkent Textile | 0 | 2 | 3 | 0.21 | 0.0 |
+| HG-CL-0246 | Microfibre cloths, 10 pcs classic | Astana Clean Supply | 0 | 3 | 3 | 0.18 | 0.0 |
 | HG-ST-0115 | Drawer organiser small | Yiwu Household Goods | 0 | 2 | 3 | 0.14 | 0.0 |
 | HG-KT-0136 | Knife set | Yiwu Household Goods | 0 | 3 | 6 | 0.14 | 0.0 |
 | HG-KT-0177 | Garlic press model A | Yiwu Household Goods | 0 | 3 | 6 | 0.14 | 0.0 |
 | HG-CL-0258 | Dish rack model B | Yiwu Household Goods | 0 | 3 | 6 | 0.14 | 0.0 |
 | HG-ST-0080 | Glass food container set | Novosibirsk Glassware | 0 | 2 | 3 | 0.11 | 0.0 |
 | HG-ST-0083 | Glass food container set white | Yiwu Household Goods | 0 | 2 | 3 | 0.11 | 0.0 |
+| HG-KT-0139 | Knife set premium | Yiwu Household Goods | 0 | 2 | 3 | 0.11 | 0.0 |
 | HG-TW-0221 | Glass set of 6 model A | Novosibirsk Glassware | 0 | 2 | 3 | 0.11 | 0.0 |
 | HG-TW-0231 | Cutlery set, 24 pcs black | Urumqi Kitchen Export | 0 | 2 | 3 | 0.11 | 0.0 |
-| HG-CK-0027 | Kazan, cast iron black | Karaganda Metal Works | 5 | 30 | 16 | 2.07 | 2.4 |
+| HG-TX-0284 | Apron model B | Shymkent Textile | 2 | 14 | 8 | 1.18 | 1.7 |
+| HG-CK-0027 | Kazan, cast iron black | Karaganda Metal Works | 4 | 30 | 16 | 2.07 | 1.9 |
 | HG-ST-0096 | Plastic container set beige | Steppe Home Wholesale | 3 | 12 | 6 | 1.11 | 2.7 |
 | HG-TW-0216 | Plate set, 12 pcs large | Almaty Posuda Trade | 2 | 6 | 3 | 0.64 | 3.1 |
-| HG-KT-0186 | Can opener classic | Steppe Home Wholesale | 1 | 4 | 3 | 0.29 | 3.5 |
-| HG-TW-0198 | Piala set of 6 grey | Almaty Posuda Trade | 1 | 2 | 3 | 0.25 | 4.0 |
-| HG-TX-0284 | Apron model B | Shymkent Textile | 5 | 14 | 8 | 1.18 | 4.2 |
 
 15 rows

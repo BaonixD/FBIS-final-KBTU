@@ -54,13 +54,17 @@ def verify_password(password, stored):
     return hmac.compare_digest(got, h)
 
 
+DEMO_CUSTOMER = "Ilyas"  # the demo customer's name in the shop, CRM and orders
+
+
 def seed_users(con):
     """Demo accounts. The customer is the most loyal customer who has not ordered for 90+ days,
     so the 'sleeping' promotion appears in the cart and 'My orders' already has a history."""
     import crm                                    # crm imports this module, so import it here
     sleeping = [r for r in crm.rfm(con) if r["segment"] == "sleeping"]
     cust = max(sleeping, key=lambda r: (r["orders"], r["spent"], -r["customer_id"]))
-    names = {"customer": cust["name"], "staff": "Dana (warehouse)", "manager": "Owner"}
+    con.execute("UPDATE customers SET name = ? WHERE customer_id = ?", (DEMO_CUSTOMER, cust["customer_id"]))
+    names = {"customer": DEMO_CUSTOMER, "staff": "Dana (warehouse)", "manager": "Owner"}
     for username, password, role in DEMO_USERS:
         con.execute("""INSERT INTO users (username, password_hash, role, display_name, customer_id)
                        VALUES (?, ?, ?, ?, ?)""",
