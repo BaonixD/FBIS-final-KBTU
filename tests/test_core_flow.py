@@ -92,5 +92,5 @@ def test_low_stock_alert_appears_and_closes_after_delivery(client):
 
 def test_suppliers_have_lead_times(client):
     rows = client.get("/api/suppliers").json()
-    assert len(rows) == 8
+    assert len(rows) == 20
     assert all(r["lead_time_days"] > 0 and r["actual_lead_days"] for r in rows)

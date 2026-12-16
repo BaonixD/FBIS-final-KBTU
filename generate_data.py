@@ -36,7 +36,24 @@ SUPPLIERS = [
     ("Astana Clean Supply", "Astana", 5),
     ("Novosibirsk Glassware", "Novosibirsk", 10),
     ("Karaganda Metal Works", "Karaganda", 7),
+    # second suppliers: each one takes part of the products of a main supplier above,
+    # with the same delivery time, so the stock and sales figures do not change
+    ("Alatau Kitchenware", "Almaty", 3),
+    ("Medeu Home Wholesale", "Almaty", 4),
+    ("Kaskelen Plastics", "Kaskelen", 4),
+    ("Khorgos Trade House", "Khorgos", 14),
+    ("Kashgar Kitchen Export", "Kashgar", 14),
+    ("Guangzhou Homeware", "Guangzhou", 21),
+    ("Ningbo Kitchen Supply", "Ningbo", 21),
+    ("Shenzhen Home Products", "Shenzhen", 21),
+    ("Turkestan Cotton", "Turkestan", 6),
+    ("Kokshetau Clean Line", "Kokshetau", 5),
+    ("Omsk Glass Factory", "Omsk", 10),
+    ("Temirtau Steel Goods", "Temirtau", 7),
 ]
+# second supplier id -> main supplier id
+MAIN_SUPPLIER = {9: 1, 10: 2, 11: 2, 12: 3, 13: 3, 14: 4, 15: 4, 16: 4, 17: 5, 18: 6, 19: 7, 20: 8}
+assert all(SUPPLIERS[s - 1][2] == SUPPLIERS[m - 1][2] for s, m in MAIN_SUPPLIER.items())
 
 # category: (commission % without VAT (assumed), seasonal profile, items)
 # item: (base name, price range in tenge, preferred suppliers)
@@ -141,6 +158,24 @@ for p in products:
     p["product_id"] = products.index(p) + 1
     p["sku"] = f"HG-{CATEGORY_CODE[p['category']]}-{p['product_id']:04d}"
 
+# share the products of each main supplier with its second suppliers, in turn (no random numbers)
+for main in range(1, 9):
+    group = [main] + [s for s, m in MAIN_SUPPLIER.items() if m == main]
+    for j, p in enumerate(x for x in products if x["supplier_id"] == main):
+        p["supplier_id"] = group[j % len(group)]
+
+
+def by_main_supplier(p):
+    return MAIN_SUPPLIER.get(p["supplier_id"], p["supplier_id"])
+
+
+def split_by_supplier(lines):
+    """Lines of one main supplier -> one list per real supplier, in the order of the lines."""
+    out = {}
+    for line in lines:
+        out.setdefault(line[0]["supplier_id"], []).append(line)
+    return out.items()
+
 # popularity: Zipf-like weights, cheaper items sell a little more often
 ranks = rng.permutation(len(products)) + 1
 for p, r in zip(products, ranks):
@@ -185,18 +220,19 @@ while d <= END:
         for p in products:
             if p["stock"] + on_order[p["product_id"]] <= p["reorder_point"] and rnd.random() < 0.9:
                 qty = max(3, int(p["base_rate"] * 35 * rnd.uniform(0.8, 1.2)))
-                by_supplier.setdefault(p["supplier_id"], []).append((p, qty))
-        for sup_id, lines in by_supplier.items():
-            lead = SUPPLIERS[sup_id - 1][2]
+                by_supplier.setdefault(by_main_supplier(p), []).append((p, qty))
+        for main_id, main_lines in by_supplier.items():
+            lead = SUPPLIERS[main_id - 1][2]
             arrive = d + timedelta(days=lead + rnd.randint(0, 3))
-            po_id = len(pos) + 1
-            pos.append(dict(po_id=po_id, supplier_id=sup_id, created_at=ts(datetime.combine(d, datetime.min.time()) + timedelta(hours=11)),
-                            expected_date=(d + timedelta(days=lead)).isoformat(), received_at=None,
-                            status="ordered"))
-            for p, qty in lines:
-                po_items.append(dict(po_id=po_id, product_id=p["product_id"], qty=qty, unit_cost=p["purchase_cost"]))
-                on_order[p["product_id"]] += qty
-                arrivals.setdefault(arrive, []).append((po_id, p["product_id"], qty))
+            for sup_id, lines in split_by_supplier(main_lines):
+                po_id = len(pos) + 1
+                pos.append(dict(po_id=po_id, supplier_id=sup_id, created_at=ts(datetime.combine(d, datetime.min.time()) + timedelta(hours=11)),
+                                expected_date=(d + timedelta(days=lead)).isoformat(), received_at=None,
+                                status="ordered"))
+                for p, qty in lines:
+                    po_items.append(dict(po_id=po_id, product_id=p["product_id"], qty=qty, unit_cost=p["purchase_cost"]))
+                    on_order[p["product_id"]] += qty
+                    arrivals.setdefault(arrive, []).append((po_id, p["product_id"], qty))
 
     trend = 1 + 0.12 * day_index / total_days
     lam = BASE_ORDERS * trend * WEEKDAY[d.weekday()] * (1.6 if is_promo(d) else 1.0)
@@ -331,16 +367,19 @@ while d <= NOW.date():
             if p["stock"] + on_order[p["product_id"]] <= p["reorder_point"]:
                 lead = SUPPLIERS[p["supplier_id"] - 1][2]
                 qty = max(3, math.ceil(p["base_rate"] * (lead + 7) * 1.25 - p["stock"] - on_order[p["product_id"]]))
-                by_supplier.setdefault(p["supplier_id"], []).append((p, qty))
-        for sup_id, lines in by_supplier.items():
-            lead = SUPPLIERS[sup_id - 1][2]
-            po_id = len(pos) + 1
-            pos.append(dict(po_id=po_id, supplier_id=sup_id, created_at=ts(datetime.combine(d, datetime.min.time()) + timedelta(hours=11)),
-                            expected_date=(d + timedelta(days=lead)).isoformat(), received_at=None, status="ordered"))
-            for p, qty in lines:
-                po_items.append(dict(po_id=po_id, product_id=p["product_id"], qty=qty, unit_cost=p["purchase_cost"]))
-                on_order[p["product_id"]] += qty
-                arrivals.setdefault(d + timedelta(days=lead + live_rnd.randint(0, 1)), []).append((po_id, p["product_id"], qty))
+                by_supplier.setdefault(by_main_supplier(p), []).append((p, qty))
+        for main_id, main_lines in by_supplier.items():
+            lead = SUPPLIERS[main_id - 1][2]
+            # one random delay per line, in the order of the lines
+            main_lines = [(p, qty, d + timedelta(days=lead + live_rnd.randint(0, 1))) for p, qty in main_lines]
+            for sup_id, lines in split_by_supplier(main_lines):
+                po_id = len(pos) + 1
+                pos.append(dict(po_id=po_id, supplier_id=sup_id, created_at=ts(datetime.combine(d, datetime.min.time()) + timedelta(hours=11)),
+                                expected_date=(d + timedelta(days=lead)).isoformat(), received_at=None, status="ordered"))
+                for p, qty, arrive in lines:
+                    po_items.append(dict(po_id=po_id, product_id=p["product_id"], qty=qty, unit_cost=p["purchase_cost"]))
+                    on_order[p["product_id"]] += qty
+                    arrivals.setdefault(arrive, []).append((po_id, p["product_id"], qty))
 
     trend = 1 + 0.12 * day_index / total_days
     n_orders = live_rng.poisson(BASE_ORDERS * trend * WEEKDAY[d.weekday()])

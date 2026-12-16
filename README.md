@@ -131,7 +131,7 @@ python -m pytest
 | Requirement | Status |
 |---|---|
 | One system with one shared database | Yes. All parts use `shop.db`. An order from the shop goes to the pack queue, the stock, the alerts, the CRM and the dashboard. |
-| Made-up data, at least 20 records in each main table | The data is made up by `generate_data.py`. Customers: 3,883. Products: 300. Orders: 5,289. Suppliers: 8. |
+| Made-up data, at least 20 records in each main table | The data is made up by `generate_data.py`. Suppliers: 20. Products: 300. Customers: about 3,900. Orders: about 5,300. |
 | Works on a phone | Yes. All three roles have a phone layout. The site installs as an app. |
 
 ### Deliverables
