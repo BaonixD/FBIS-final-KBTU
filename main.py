@@ -186,7 +186,7 @@ if (DIST / "assets").exists():
 def index():
     if not (DIST / "index.html").exists():
         return JSONResponse({"detail": "Web interface not built. Run: cd web && npm install && npm run build"}, 404)
-    return FileResponse(DIST / "index.html")
+    return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})  # a new build shows up on the next load
 
 
 @app.get("/favicon.svg", include_in_schema=False)

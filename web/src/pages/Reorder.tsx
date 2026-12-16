@@ -22,7 +22,8 @@ type Row = {
   horizon: number
   suggest: number
 }
-type Draft = { po_id: number; supplier: string; created_at: string; expected_date: string; lines: number; value: number }
+type DraftItem = { sku: string; name: string; qty: number; unit_cost: number }
+type Draft = { po_id: number; supplier: string; created_at: string; expected_date: string; lines: number; value: number; items: DraftItem[] }
 type R = { rows: Row[]; drafts: Draft[]; has_forecast: boolean }
 
 export default function ReorderPage() {
@@ -117,9 +118,14 @@ export default function ReorderPage() {
       <AnimatePresence>
         {data.drafts.length > 0 && (
           <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mb-6">
-            <h3 className="mb-3 text-sm font-medium">
-              Waiting for the owner <span className="text-zinc-400">· {data.drafts.length}</span>
+            <h3 className="text-sm font-medium">
+              Purchase orders waiting for the owner <span className="text-zinc-400">· {data.drafts.length}</span>
             </h3>
+            <p className="mt-0.5 mb-3 text-xs text-zinc-500">
+              One order per supplier. <b className="font-medium text-zinc-700">Approve</b> sends it to the supplier (it then shows as “on the way” on{' '}
+              <Link to="/suppliers" className="underline underline-offset-2 hover:text-zinc-900">Suppliers</Link>, where the goods are received).{' '}
+              <b className="font-medium text-zinc-700">Reject</b> cancels it and its products come back to the list below.
+            </p>
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               <AnimatePresence initial={false}>
                 {data.drafts.map((d, i) => (
@@ -145,6 +151,7 @@ export default function ReorderPage() {
                       </div>
                       <Badge tone="amber" dot>draft</Badge>
                     </div>
+                    <DraftItems items={d.items} />
                     <div className="mt-4 flex items-center justify-between">
                       <span className="text-lg font-semibold tabular-nums">{money(d.value)}</span>
                       <div className="flex gap-2">
@@ -177,15 +184,17 @@ export default function ReorderPage() {
             )}
           </div>
         </div>
+        <div className="overflow-x-auto">
+        <div className="min-w-[900px]">
         <div className="grid grid-cols-[32px_120px_1fr_110px_130px_80px_80px_70px_110px] gap-3 border-y border-zinc-100 px-5 py-2.5 text-[11px] font-medium tracking-wide text-zinc-500 uppercase">
           <span />
           <span>Supplier</span>
           <span>Product</span>
-          <span className="text-right">Sales / day</span>
-          <span>Forecast vs 28-day</span>
-          <span className="text-right">Available</span>
-          <span className="text-right">On order</span>
-          <span className="text-right">Days</span>
+          <span className="text-right" title="Units a day the AI forecast expects">AI sales / day</span>
+          <span title="Compared with the real sales of the last 4 weeks">vs last 4 weeks</span>
+          <span className="text-right" title="On the shelf and not reserved by paid orders">In stock</span>
+          <span className="text-right" title="Already ordered from the supplier, drafts included">On order</span>
+          <span className="text-right" title="Supplier lead time + 1 week until the next check">Days to cover</span>
           <span className="text-right">Order qty</span>
         </div>
         <div className="max-h-[52vh] divide-y divide-zinc-100 overflow-y-auto">
@@ -217,11 +226,14 @@ export default function ReorderPage() {
                 <span className="text-right tabular-nums">{num(r.per_day, 2)}</span>
                 <span className="text-xs">
                   {r.source === 'forecast' ? (
-                    <span className={cn('tabular-nums', trend > 0.05 ? 'text-indigo-600' : trend < -0.05 ? 'text-zinc-500' : 'text-zinc-600')}>
-                      {trend >= 0 ? '▲' : '▼'} {num(Math.abs(trend * 100), 0)}% vs {num(r.avg28, 2)}
+                    <span className="block leading-tight">
+                      <span className={cn('block font-medium tabular-nums', trend > 0.05 ? 'text-indigo-600' : trend < -0.05 ? 'text-amber-700' : 'text-zinc-600')}>
+                        {Math.abs(trend) <= 0.05 ? '≈ same' : `${trend > 0 ? '▲' : '▼'} ${num(Math.abs(trend * 100), 0)}% ${trend > 0 ? 'more' : 'less'}`}
+                      </span>
+                      <span className="text-[11px] text-zinc-400 tabular-nums">was {num(r.avg28, 2)} / day</span>
                     </span>
                   ) : (
-                    <span className="text-zinc-400">28-day average</span>
+                    <span className="text-[11px] leading-tight text-zinc-400">no forecast, uses the last 4 weeks</span>
                   )}
                 </span>
                 <span className={cn('text-right tabular-nums', r.available <= 0 && 'font-medium text-rose-600')}>{num(r.available)}</span>
@@ -239,6 +251,20 @@ export default function ReorderPage() {
               </motion.div>
             )
           })}
+          {data.rows.length === 0 && (
+            <div className="px-5 py-10 text-center">
+              <div className="text-sm font-medium text-zinc-900">Nothing to order right now</div>
+              <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-zinc-500">
+                Stock plus what is already ordered covers the forecast for every product.
+                {data.drafts.length > 0 && ' Products in the draft orders above count as ordered; reject a draft to put its products back here.'}
+              </p>
+              <Link to="/products?flag=reorder" className="mt-3 inline-block text-xs font-medium text-zinc-700 underline underline-offset-2 hover:text-zinc-950">
+                See all products at their reorder point
+              </Link>
+            </div>
+          )}
+        </div>
+        </div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 bg-zinc-50/60 px-5 py-4">
           <span className="text-sm text-zinc-600">
@@ -249,6 +275,29 @@ export default function ReorderPage() {
           </Button>
         </div>
       </Card>
+    </div>
+  )
+}
+
+/** The products inside a draft purchase order: the first 3, the rest behind a tap. */
+function DraftItems({ items }: { items: DraftItem[] }) {
+  const [all, setAll] = useState(false)
+  const shown = all ? items : items.slice(0, 3)
+  return (
+    <div className="mt-3 rounded-xl bg-zinc-50 px-3 py-2">
+      {shown.map((it) => (
+        <div key={it.sku} className="flex items-center justify-between gap-3 py-0.5 text-xs">
+          <Link to={`/products/${it.sku}`} className="min-w-0 truncate text-zinc-700 hover:underline">{it.name}</Link>
+          <span className="shrink-0 text-zinc-500 tabular-nums">
+            {num(it.qty)} × {money(it.unit_cost)}
+          </span>
+        </div>
+      ))}
+      {items.length > 3 && (
+        <button onClick={() => setAll(!all)} className="mt-0.5 text-[11px] font-medium text-zinc-500 hover:text-zinc-900">
+          {all ? 'Show less' : `+ ${items.length - 3} more products`}
+        </button>
+      )}
     </div>
   )
 }

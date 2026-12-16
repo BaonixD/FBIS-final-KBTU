@@ -193,6 +193,7 @@ function PromotionCard({ s, onSaved }: { s: CrmSummary; onSaved: () => void }) {
               inputMode="numeric"
               value={text}
               onChange={(e) => setText(e.target.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 2))}
+              onFocus={(e) => e.target.select()} // a click selects the old value, so typing replaces it
               placeholder="10"
               className={cn(
                 'h-9 w-full rounded-xl border px-3 pr-8 text-sm tabular-nums outline-none',

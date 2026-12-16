@@ -515,6 +515,10 @@ def reorder(con):
                        FROM purchase_orders po JOIN suppliers s USING (supplier_id)
                        JOIN purchase_order_items poi USING (po_id)
                        WHERE po.status = 'draft' GROUP BY po.po_id ORDER BY po.po_id""")
+    for d in drafts:  # the products in each draft, so the owner sees what he approves
+        d["items"] = q(con, """SELECT p.sku, p.name, poi.qty, poi.unit_cost FROM purchase_order_items poi
+                               JOIN products p USING (product_id) WHERE poi.po_id = ?
+                               ORDER BY poi.qty * poi.unit_cost DESC""", (d["po_id"],))
     return dict(rows=rows, drafts=drafts, has_forecast=bool(fc))
 
 
