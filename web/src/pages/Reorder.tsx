@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { BrainCircuit, Check, FileText, Truck, X } from 'lucide-react'
+import { BrainCircuit, Check, FileText, Sparkles, Truck, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -94,9 +94,17 @@ export default function ReorderPage() {
                   {f.source === 'forecast' && ' Units per day come from the gradient boosting forecast for the next 4 weeks.'}
                 </p>
               </div>
-              <Button variant="primary" shimmer onClick={() => draftOne(f.product_id)} disabled={!(qty[f.product_id] > 0)}>
-                <Truck className="size-4" /> Draft order for {num(qty[f.product_id] ?? f.suggest)} units
-              </Button>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  to={`/assistant?q=${encodeURIComponent(`Should I reorder ${f.name} (${f.sku}) now, and is ${num(f.suggest)} units right?`)}`}
+                  className="flex h-10 items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3.5 text-sm font-medium text-zinc-700 hover:text-zinc-950"
+                >
+                  <Sparkles className="size-4" /> Ask AI
+                </Link>
+                <Button variant="primary" shimmer onClick={() => draftOne(f.product_id)} disabled={!(qty[f.product_id] > 0)}>
+                  <Truck className="size-4" /> Draft order for {num(qty[f.product_id] ?? f.suggest)} units
+                </Button>
+              </div>
             </div>
           ) : (
             <p className="mt-3 text-sm text-zinc-600">

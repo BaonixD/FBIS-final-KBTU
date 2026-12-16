@@ -35,13 +35,13 @@ export default function ProductsPage() {
             { value: 'reorder', label: 'At reorder point' },
           ]}
         />
-        <label className="relative">
+        <label className="relative w-full sm:w-auto">
           <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-zinc-400" />
           <input
             value={term}
             onChange={(e) => setTerm(e.target.value)}
             placeholder="Search name, SKU, category"
-            className="h-10 w-72 rounded-xl border border-zinc-200 bg-white pr-3 pl-9 text-sm outline-none focus:border-zinc-400"
+            className="h-10 w-full rounded-xl sm:w-72 border border-zinc-200 bg-white pr-3 pl-9 text-sm outline-none focus:border-zinc-400"
           />
         </label>
       </div>
@@ -49,7 +49,33 @@ export default function ProductsPage() {
       {!data ? (
         <PageSkeleton />
       ) : (
-        <Card initial="hidden" animate="show" className="overflow-hidden">
+        <>
+        {/* phone: one compact card per product */}
+        <Card initial="hidden" animate="show" className="divide-y divide-zinc-100 overflow-hidden sm:hidden">
+          {rows.slice(0, 80).map((p) => (
+            <button key={p.sku} onClick={() => nav(`/products/${p.sku}`)} className="flex w-full items-center gap-3 px-4 py-3 text-left active:bg-zinc-50">
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-medium">{p.name}</span>
+                <span className="block truncate text-xs text-zinc-400">
+                  <span className="font-mono">{p.sku}</span> · {p.category}
+                </span>
+                <span className="mt-1 flex items-center gap-2 text-xs text-zinc-500">
+                  Stock{' '}
+                  {p.stock_qty <= p.reorder_point ? <Badge tone={p.stock_qty <= 0 ? 'red' : 'amber'}>{num(p.stock_qty)}</Badge> : <span className="tabular-nums text-zinc-700">{num(p.stock_qty)}</span>}
+                </span>
+              </span>
+              <span className="shrink-0 text-right">
+                <span className="block text-sm tabular-nums">{money(p.sale_price)}</span>
+                <span className={cn('block text-xs font-medium tabular-nums', p.unit_margin_pct < 0 ? 'text-rose-600' : p.unit_margin_pct < 5 ? 'text-amber-700' : 'text-emerald-700')}>
+                  {pct(p.unit_margin_pct)} margin
+                </span>
+              </span>
+              <ChevronRight className="size-4 shrink-0 text-zinc-300" />
+            </button>
+          ))}
+          <div className="px-4 py-3 text-xs text-zinc-500">{rows.length} products{rows.length > 80 ? ' · search to narrow down' : ''}</div>
+        </Card>
+        <Card initial="hidden" animate="show" className="hidden overflow-hidden sm:block">
           <div className="grid grid-cols-[110px_1fr_100px_100px_90px_180px_24px] gap-4 border-b border-zinc-100 px-5 py-3 text-[11px] font-medium tracking-wide text-zinc-500 uppercase">
             <span>SKU</span>
             <span>Product</span>
@@ -96,6 +122,7 @@ export default function ProductsPage() {
           </div>
           <div className="border-t border-zinc-100 px-5 py-3 text-xs text-zinc-500">{rows.length} products</div>
         </Card>
+        </>
       )}
     </div>
   )

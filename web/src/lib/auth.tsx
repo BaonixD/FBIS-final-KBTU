@@ -5,7 +5,7 @@ export type Role = 'customer' | 'staff' | 'manager'
 export type User = { user_id: number; username: string; role: Role; display_name: string; customer_id: number | null }
 
 /** Pages only the manager opens; the API checks the same split (auth.RULES in auth.py). */
-const MANAGER_ONLY = ['/reorder', '/forecast', '/sql', '/customers']
+const MANAGER_ONLY = ['/reorder', '/forecast', '/assistant', '/sql', '/customers']
 
 export function canSee(role: Role, path: string) {
   if (role === 'manager') return true

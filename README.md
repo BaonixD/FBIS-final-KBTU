@@ -175,11 +175,15 @@ data the pairs mostly follow popularity; on real orders the same rule finds real
   runs when the system is opened); staff can also press *Mark delivered* on the order page.
 - **Alert → reorder.** In the bell, *Reorder* opens the reorder line for that product with the calculation:
   forecast units/day × (lead time + 7 days) × 1.25 − available − on order, and a one-click draft order.
-- **AI assistant** (manager, *AI forecast* page; `ai_chat.py`). Gemini 2.5 Flash gets a short system prompt and,
+- **AI assistant** (manager, its own *AI assistant* chat page, also linked from *AI forecast* and the reorder line; `ai_chat.py`). Gemini 2.5 Flash gets a short system prompt and,
   with every question, the shop's numbers at that moment: KPIs, open alerts, the reorder list with forecast
   quantities, forecast accuracy (WAPE, bias) and CRM groups. It gives an opinion with numbers and one risk; the
   owner decides. It needs a key: copy `.env.example` to `.env` and set `GEMINI_API_KEY` (free at
-  https://aistudio.google.com/apikey). `.env` is not committed.
+  https://aistudio.google.com/apikey). `.env` is not committed. The chat keeps the conversation for the browser tab,
+  sends on Enter, and offers *Try again* when the model cannot answer.
+- **Staff and manager on a phone.** Below 1024 px the sidebar becomes a bottom tab bar with each role's 4 main
+  pages (staff: Queue, Orders, Products, Suppliers; manager: Home, Queue, AI, Orders) and a *More* sheet with the
+  rest, the user, the clock, Reset and Sign out. Long page descriptions fold to two lines (tap to open).
 
 ### Final demo story (5 minutes)
 
@@ -198,4 +202,4 @@ data the pairs mostly follow popularity; on real orders the same rule finds real
 
 New files: `auth.py`, `crm.py`, `shop.py`, `ai_chat.py`, `.env.example`, `tests/test_roles_shop_crm.py`,
 `web/src/lib/auth.tsx`, `web/src/lib/shop.ts`, `web/src/components/{ShopLayout,shop,CustomerGroups,AiChat}.tsx`,
-`web/src/pages/{Login,Customers,Customer}.tsx`, `web/src/pages/shop/*`.
+`web/src/pages/{Login,Customers,Customer,Assistant}.tsx`, `web/src/pages/shop/*`.

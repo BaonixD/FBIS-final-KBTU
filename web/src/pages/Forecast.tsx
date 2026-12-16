@@ -13,7 +13,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { AiChat } from '../components/AiChat'
+import { AskAi } from '../components/AiChat'
 import { Bar, Card, CardHeader, ChartTip, NumberTicker, PageHeader, PageSkeleton, Stagger } from '../components/ui'
 import { num, useApi } from '../lib/api'
 
@@ -54,7 +54,7 @@ export default function ForecastPage() {
         weeks, against two simple baselines.
       </PageHeader>
 
-      <AiChat />
+      <AskAi title="Ask the AI assistant about this forecast" questions={['How much can I trust the forecast?', 'What should I reorder this week, and why?']} />
 
       <Stagger className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         {cards.map((c, i) => (

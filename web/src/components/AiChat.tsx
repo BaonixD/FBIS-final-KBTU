@@ -1,154 +1,130 @@
-import { AnimatePresence, motion } from 'motion/react'
-import { ArrowUp, BrainCircuit, RotateCcw } from 'lucide-react'
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { ArrowRight, Sparkles } from 'lucide-react'
+import { useSyncExternalStore, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { post } from '../lib/api'
-import { cn } from '../lib/cn'
 import { Card } from './ui'
 
-type Msg = { role: 'user' | 'assistant'; content: string }
+/* ---------- conversation store: kept for the browser tab, so leaving the page does not lose the chat ---------- */
 
-const IDEAS = [
-  'What should I reorder this week, and why?',
-  'Which products may run out before the next delivery?',
-  'How much can I trust the forecast?',
-  'Which customer group should get the promotion?',
-]
+export type Msg = { role: 'user' | 'assistant'; content: string; at: number; error?: boolean }
+type Chat = { msgs: Msg[]; busy: boolean }
 
-/** Manager's AI assistant: Gemini 2.5 Flash reads the forecast, stock and KPIs (ai_chat.py) and gives an opinion. */
-export function AiChat() {
-  const [msgs, setMsgs] = useState<Msg[]>([])
-  const [text, setText] = useState('')
-  const [busy, setBusy] = useState(false)
-  const end = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    end.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) // returns a Promise in new Chrome: never return it
-  }, [msgs, busy])
+const KEY = 'ai-chat'
+let chat: Chat = { msgs: load(), busy: false }
+const subs = new Set<() => void>()
 
-  const send = async (q: string, e?: FormEvent) => {
-    e?.preventDefault()
-    const question = q.trim()
-    if (!question || busy) return
-    const next: Msg[] = [...msgs, { role: 'user', content: question }]
-    setMsgs(next)
-    setText('')
-    setBusy(true)
-    try {
-      const r = await post<{ reply: string }>('/ai/chat', { messages: next })
-      setMsgs([...next, { role: 'assistant', content: r.reply }])
-    } catch (err) {
-      setMsgs([...next, { role: 'assistant', content: `⚠ ${err instanceof Error ? err.message : String(err)}` }])
-    } finally {
-      setBusy(false)
-    }
+function load(): Msg[] {
+  try {
+    return JSON.parse(sessionStorage.getItem(KEY) ?? '[]')
+  } catch {
+    return []
   }
+}
+function set(next: Partial<Chat>) {
+  chat = { ...chat, ...next }
+  sessionStorage.setItem(KEY, JSON.stringify(chat.msgs))
+  subs.forEach((f) => f())
+}
 
+export function useChat() {
+  return useSyncExternalStore(
+    (f) => {
+      subs.add(f)
+      return () => subs.delete(f)
+    },
+    () => chat,
+  )
+}
+
+/** Sends the question with the earlier turns; Gemini 2.5 Flash answers from live shop data (ai_chat.py). */
+export async function ask(question: string) {
+  const q = question.trim()
+  if (!q || chat.busy) return
+  const msgs: Msg[] = [...chat.msgs.filter((m) => !m.error), { role: 'user', content: q, at: Date.now() }]
+  set({ msgs, busy: true })
+  try {
+    const r = await post<{ reply: string }>('/ai/chat', { messages: msgs.map(({ role, content }) => ({ role, content })) })
+    set({ msgs: [...msgs, { role: 'assistant', content: r.reply, at: Date.now() }], busy: false })
+  } catch (err) {
+    const text = err instanceof Error ? err.message : String(err)
+    set({ msgs: [...msgs, { role: 'assistant', content: text, at: Date.now(), error: true }], busy: false })
+  }
+}
+
+/** Ask the last question again after an error. */
+export function retry() {
+  const last = [...chat.msgs].reverse().find((m) => m.role === 'user')
+  if (!last) return
+  set({ msgs: chat.msgs.filter((m) => !m.error && m !== last) })
+  ask(last.content)
+}
+
+export function clearChat() {
+  if (!chat.busy) set({ msgs: [] })
+}
+
+/* ---------- small card that leads to the assistant from other pages ---------- */
+
+export function AskAi({ title, questions }: { title: string; questions: string[] }) {
   return (
-    <Card initial="hidden" animate="show" className="mb-6 flex flex-col overflow-hidden">
-      <div className="flex items-center gap-3 border-b border-zinc-100 px-5 py-4">
-        <div className="grid size-9 place-items-center rounded-xl bg-zinc-900 text-white">
-          <BrainCircuit className="size-4.5" />
+    <Card initial="hidden" animate="show" className="mb-6 p-4 sm:p-5">
+      <div className="flex items-center gap-3">
+        <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-zinc-900 text-white">
+          <Sparkles className="size-4" />
         </div>
         <div className="min-w-0 flex-1">
-          <div className="text-sm font-semibold">Ask the AI assistant</div>
-          <div className="truncate text-xs text-zinc-500">
-            Gemini 2.5 Flash reads the gradient boosting forecast, stock, alerts and KPIs, and gives its opinion. You decide.
-          </div>
+          <div className="text-sm font-semibold">{title}</div>
+          <div className="text-xs text-zinc-500">Gemini 2.5 Flash reads this forecast, stock and KPIs and gives its opinion. You decide.</div>
         </div>
-        {msgs.length > 0 && (
-          <button onClick={() => setMsgs([])} title="New conversation" className="grid size-8 place-items-center rounded-lg text-zinc-400 hover:bg-zinc-100 hover:text-zinc-900">
-            <RotateCcw className="size-3.5" />
-          </button>
-        )}
+        <Link to="/assistant" className="hidden items-center gap-1 text-xs font-medium text-zinc-600 hover:text-zinc-950 sm:flex">
+          Open chat <ArrowRight className="size-3.5" />
+        </Link>
       </div>
-
-      <div className="max-h-[420px] min-h-[140px] space-y-3 overflow-y-auto px-5 py-4">
-        {msgs.length === 0 && (
-          <div className="flex flex-wrap gap-2">
-            {IDEAS.map((q) => (
-              <button
-                key={q}
-                onClick={() => send(q)}
-                className="rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs text-zinc-600 transition hover:border-zinc-300 hover:text-zinc-900"
-              >
-                {q}
-              </button>
-            ))}
-          </div>
-        )}
-        <AnimatePresence initial={false}>
-          {msgs.map((m, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              className={cn('flex', m.role === 'user' ? 'justify-end' : 'justify-start')}
-            >
-              <div
-                className={cn(
-                  'max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed',
-                  m.role === 'user' ? 'rounded-br-md bg-zinc-900 text-white' : 'rounded-bl-md bg-zinc-100 text-zinc-800',
-                )}
-              >
-                {m.role === 'user' ? m.content : <Rich text={m.content} />}
-              </div>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-        {busy && (
-          <div className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-zinc-100 px-3.5 py-3 w-fit">
-            {[0, 1, 2].map((i) => (
-              <motion.span
-                key={i}
-                className="size-1.5 rounded-full bg-zinc-400"
-                animate={{ opacity: [0.3, 1, 0.3] }}
-                transition={{ duration: 1, repeat: Infinity, delay: i * 0.15 }}
-              />
-            ))}
-          </div>
-        )}
-        <div ref={end} />
+      <div className="mt-3 flex flex-wrap gap-2">
+        {questions.map((q) => (
+          <Link
+            key={q}
+            to={`/assistant?q=${encodeURIComponent(q)}`}
+            className="rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs text-zinc-600 transition hover:border-zinc-300 hover:text-zinc-900"
+          >
+            {q}
+          </Link>
+        ))}
       </div>
-
-      <form onSubmit={(e) => send(text, e)} className="flex items-center gap-2 border-t border-zinc-100 px-4 py-3">
-        <input
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder="Ask about stock, reorders, the forecast or customers…"
-          className="h-10 min-w-0 flex-1 rounded-xl border border-zinc-200 bg-white px-3 text-sm outline-none focus:border-zinc-400 focus:ring-4 focus:ring-zinc-100"
-        />
-        <button
-          disabled={busy || !text.trim()}
-          aria-label="Send"
-          className="grid size-10 shrink-0 place-items-center rounded-xl bg-zinc-900 text-white transition active:scale-95 disabled:opacity-30"
-        >
-          <ArrowUp className="size-4" />
-        </button>
-      </form>
     </Card>
   )
 }
 
-/** Just enough markdown for the answers: paragraphs, "- " bullets and **bold**. */
-function Rich({ text }: { text: string }) {
+/* ---------- just enough markdown for the answers: paragraphs, "- " bullets, "1." lists and **bold** ---------- */
+
+export function Rich({ text }: { text: string }) {
   const blocks: ReactNode[] = []
   let list: string[] = []
+  let ordered = false
   const flush = () => {
-    if (list.length)
+    if (list.length) {
+      const items = list.map((l, i) => <li key={i}>{bold(l)}</li>)
       blocks.push(
-        <ul key={blocks.length} className="my-1 list-disc space-y-0.5 pl-4">
-          {list.map((l, i) => (
-            <li key={i}>{bold(l)}</li>
-          ))}
-        </ul>,
+        ordered ? (
+          <ol key={blocks.length} className="my-1.5 list-decimal space-y-1 pl-5 marker:text-zinc-400">{items}</ol>
+        ) : (
+          <ul key={blocks.length} className="my-1.5 list-disc space-y-1 pl-5 marker:text-zinc-400">{items}</ul>
+        ),
       )
+    }
     list = []
   }
   for (const line of text.split('\n')) {
     const t = line.trim()
-    if (/^[-*•]\s+/.test(t)) list.push(t.replace(/^[-*•]\s+/, ''))
-    else {
+    const bullet = /^[-*•]\s+/.test(t)
+    const num = /^\d+[.)]\s+/.test(t)
+    if (bullet || num) {
+      if (list.length && ordered !== num) flush()
+      ordered = num
+      list.push(t.replace(/^([-*•]|\d+[.)])\s+/, ''))
+    } else {
       flush()
-      if (t) blocks.push(<p key={blocks.length} className="my-1">{bold(t)}</p>)
+      if (t) blocks.push(<p key={blocks.length} className="my-1.5 first:mt-0 last:mb-0">{bold(t.replace(/^#+\s*/, ''))}</p>)
     }
   }
   flush()

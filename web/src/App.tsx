@@ -3,6 +3,7 @@ import { Toaster } from 'sonner'
 import { Layout } from './components/Layout'
 import { ShopLayout } from './components/ShopLayout'
 import { canSee, useAuth } from './lib/auth'
+import AssistantPage from './pages/Assistant'
 import CustomerPage from './pages/Customer'
 import CustomersPage from './pages/Customers'
 import DashboardPage from './pages/Dashboard'
@@ -45,7 +46,7 @@ export default function App() {
   if (!canSee(user.role, loc.pathname)) return <Navigate to="/queue" replace />
   return (
     <Layout>
-      <Toaster position="top-right" toastOptions={{ className: '!rounded-xl !border-zinc-200 !font-sans' }} />
+      <Toaster position={window.innerWidth < 640 ? 'top-center' : 'top-right'} toastOptions={{ className: '!rounded-xl !border-zinc-200 !font-sans' }} />
       <Routes location={loc}>
         <Route path="/" element={<DashboardPage />} />
         <Route path="/import" element={<ImportPage />} />
@@ -58,6 +59,7 @@ export default function App() {
         <Route path="/suppliers/:id" element={<SuppliersPage />} />
         <Route path="/reorder" element={<ReorderPage />} />
         <Route path="/forecast" element={<ForecastPage />} />
+        <Route path="/assistant" element={<AssistantPage />} />
         <Route path="/sql" element={<SqlPage />} />
         <Route path="/customers" element={<CustomersPage />} />
         <Route path="/customers/:id" element={<CustomerPage />} />

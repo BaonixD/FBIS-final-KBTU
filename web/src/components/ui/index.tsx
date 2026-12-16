@@ -1,5 +1,5 @@
 import { animate, motion, useInView, useMotionValue, useTransform, type HTMLMotionProps } from 'motion/react'
-import { useEffect, useId, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { Area, AreaChart, ResponsiveContainer } from 'recharts'
 import { cn } from '../../lib/cn'
 
@@ -183,17 +183,22 @@ export function Sparkline({ data, color = '#18181b' }: { data: number[]; color?:
 
 /* ---------- Page header ---------- */
 export function PageHeader({ eyebrow, title, children, right }: { eyebrow?: string; title: string; children?: ReactNode; right?: ReactNode }) {
+  const [more, setMore] = useState(false) // on a phone the description starts as two lines; a tap shows all of it
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="mb-8 flex flex-wrap items-end justify-between gap-4"
+      className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8"
     >
       <div className="max-w-2xl">
-        {eyebrow && <div className="mb-2 text-xs font-medium tracking-wide text-zinc-500 uppercase">{eyebrow}</div>}
-        <h1 className="text-[28px] font-semibold tracking-tight text-zinc-950">{title}</h1>
-        {children && <p className="mt-2 text-sm leading-relaxed text-zinc-500">{children}</p>}
+        {eyebrow && <div className="mb-1.5 text-[11px] font-medium tracking-wide text-zinc-500 uppercase sm:mb-2 sm:text-xs">{eyebrow}</div>}
+        <h1 className="text-[24px] font-semibold tracking-tight text-zinc-950 sm:text-[28px]">{title}</h1>
+        {children && (
+          <p onClick={() => setMore((m) => !m)} className={cn('mt-1.5 text-sm leading-relaxed text-zinc-500 sm:mt-2 sm:line-clamp-none', !more && 'line-clamp-2')}>
+            {children}
+          </p>
+        )}
       </div>
       {right}
     </motion.div>
